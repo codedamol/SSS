@@ -100,7 +100,7 @@ sound:function(){var w=pick(L),c=w[0][0],o=L.filter(function(x){return x[0][0]!=
 };
 function menu(){
  function tiles(a,c){return a.map(function(g){return '<button class="'+c+'" data-g="'+g+'"><span>'+N[g][0]+'</span>'+N[g][1]+'</button>'}).join("")}
- app.innerHTML='<h1>Play and Learn</h1><p class="sub">Pick a game</p><h2>Maths</h2><div class="tiles">'+tiles(M,"M")+tiles(["mixM"],"mix")+
+ app.innerHTML='<h1>Play and Learn</h1><p class="sub">© Ian Dayondon & John Estigoy</p><h2>Maths</h2><div class="tiles">'+tiles(M,"M")+tiles(["mixM"],"mix")+
  '</div><h2>English</h2><div class="tiles">'+tiles(E,"E")+tiles(["mixE"],"mix")+'</div>'+
  '<div class="set"><label>Numbers up to <select id="mx"><option value="5">5</option><option value="10">10</option></select></label>'+
  '<label>Rounds <select id="tt"><option value="3">3</option><option value="5">5</option><option value="8">8</option><option value="10">10</option></select></label>'+
