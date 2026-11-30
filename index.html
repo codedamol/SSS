@@ -1,289 +1,123 @@
-<!doctype html>
+<! DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<title>SBS Rangsit Robotics | Drone Academy</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Year 1 Play and Learn</title>
+<link href="https://fonts.googleapis.com/css2? family=Lexend:wght@400;600;800&display=swap"rel="stylesheet">
 <style>
-:root{--navy:#101c36;--orange:#ff8a24;--bg:#eef2f7;--card:#fff;--ink:#172033;--muted:#667085;--line:#d8deea;--soft:#f5f7fb;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1220;--card:#131d33;--ink:#e6ebf5;--muted:#9aa7c0;--line:#2a3856;--soft:#1a2740}}
-:root[data-theme="dark"]{--bg:#0b1220;--card:#131d33;--ink:#e6ebf5;--muted:#9aa7c0;--line:#2a3856;--soft:#1a2740}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
-*{box-sizing:border-box}body{margin:0;font-family:Inter,"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--ink)}
-header{background:linear-gradient(110deg,#101c36,#20365e);color:#fff;padding:16px 22px;display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:4px solid var(--orange)}
-header{flex-wrap:wrap}.hl{display:flex;align-items:center;gap:14px;min-width:0}.logo{height:46px;width:auto;background:#fff;border-radius:10px;padding:5px 9px}.brand{font-weight:900;letter-spacing:.08em}.brand span{color:var(--orange)}.sub{font-size:12px;color:#d6deed;margin-top:4px}
-.pill{border:1px solid #526585;border-radius:999px;padding:7px 11px;font-size:12px}
-main{padding:16px;max-width:1500px;margin:auto}.topline{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
-h1{font-size:22px;margin:0 0 5px}.desc{color:var(--muted);font-size:13px}
-.actions{display:flex;gap:8px;flex-wrap:wrap}button,select{border:1px solid var(--line);background:var(--card);border-radius:9px;padding:10px 13px;font-weight:700;cursor:pointer;color:var(--ink);font-family:inherit}
-button.primary{background:var(--orange);border-color:var(--orange);color:#1d2432}button:disabled{opacity:.45;cursor:not-allowed}
-.layout{display:grid;grid-template-columns:minmax(320px,1fr) minmax(360px,1.05fr);gap:14px}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;min-width:0}
-.panelhead{padding:13px 15px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:10px}.panelhead strong{font-size:14px}.hint{font-size:12px;color:var(--muted)}
-#blocklyDiv{height:480px;width:100%}.viewwrap{position:relative;background:#dbe7f0}#scene{height:480px;width:100%;display:block;touch-action:none;-webkit-user-select:none;user-select:none}
-.hud{position:absolute;left:12px;top:12px;display:flex;gap:7px;flex-wrap:wrap;pointer-events:none}.hud span{background:#101c36e8;color:#fff;padding:7px 9px;border-radius:8px;font-size:12px}.hud b{color:#ffad63}
-.status{padding:12px 15px;display:grid;grid-template-columns:repeat(5,1fr);gap:8px;border-top:1px solid var(--line)}.stat{background:var(--soft);border-radius:9px;padding:9px}.stat label{font-size:11px;color:var(--muted);display:block;margin-bottom:4px}.stat strong{font-size:15px}
-.bottom{display:grid;grid-template-columns:1.2fr 1fr;gap:14px;margin-top:14px}.cardbody{padding:14px 15px}.mt{font-weight:800;margin-bottom:6px}.mx{font-size:13px;color:var(--muted);line-height:1.55}
-.code{width:100%;height:155px;resize:vertical;border:1px solid var(--line);border-radius:9px;padding:12px;font:16px/1.5 ui-monospace,Consolas,monospace;background:#101c36;color:#e8eef9}
-.log{height:120px;overflow:auto;background:var(--soft);border:1px solid var(--line);border-radius:9px;padding:10px;font:12px/1.5 ui-monospace,monospace;white-space:pre-wrap}
-.modebar{display:flex;gap:5px}.modebar button{padding:7px 10px;font-size:12px}.modebar .selected{background:var(--navy);color:#fff}
-#pythonPanel{display:none;padding:12px}.foot{padding:12px 2px;color:var(--muted);font-size:11px;line-height:1.5}
-.res{position:absolute;inset:0;margin:auto;height:fit-content;width:min(330px,90%);text-align:center;padding:18px;border-radius:14px;color:#fff;font-size:13px;line-height:1.5;box-shadow:0 8px 30px #0006}.res.ok{background:#15803df2}.res.bad{background:#b91c1cf2}.rt{font-size:20px;font-weight:800;margin-bottom:6px}.rs{font-size:26px;letter-spacing:4px;margin-bottom:8px}.rb{display:flex;gap:8px;justify-content:center;margin-top:12px;flex-wrap:wrap}.blocklyToolboxDiv{background:#101c36!important}.blocklyTreeLabel,.blocklyToolboxCategoryLabel{color:#fff!important;font-weight:700}
-.pilot{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:10px 14px;margin-bottom:12px}
-.modal{position:fixed;inset:0;background:#000a;display:flex;align-items:center;justify-content:center;z-index:50;padding:16px}.mbox{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:20px;width:min(380px,100%);display:grid;gap:10px;box-shadow:0 10px 40px #0008}.mbox h2{margin:0;font-size:18px}.mbox label{display:grid;gap:4px;font-size:12px;color:var(--muted);font-weight:700}.mbox input,.mbox select{width:100%;font-size:15px;padding:10px}.perr{font-size:12px;color:#ef4444;min-height:16px}
-body.fs header,body.fs .pilot,body.fs .bottom,body.fs #lbPanel,body.fs .foot,body.fs .desc{display:none}body.fs main{max-width:none;padding:8px}body.fs #blocklyDiv,body.fs #scene{height:calc(100vh - 260px);min-height:300px}
-html,body{touch-action:manipulation;-webkit-text-size-adjust:100%}select{font-size:16px}input{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:9px;padding:8px 10px;font:inherit;font-size:16px}#lb table{width:100%;border-collapse:collapse}#lb td{padding:6px 8px;border-bottom:1px solid var(--line);font-size:13px;color:var(--ink)}
-@media(max-width:900px){.layout,.bottom{grid-template-columns:1fr}#blocklyDiv,#scene{height:400px}.status{grid-template-columns:repeat(3,1fr)}}
+:root{-bg:#e8f3f6;-card:#fffffff;--ink:#1d3b4f;-blue:#3b7ea8;-green:#3f9c78;--plum:#7a5ca8;--sun:#fc94d;--ok:#d6f1e3;-soft:#cfe3ea;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){-bg:#14232d;--card:#1d3341;--ink:#eaf4f8;--blue:#6bb3dc;-green:#6fcaa2;--plum:#b79be0;--ok:#21493a
+:root[data-theme="dark""{--bg:#14232d;--card:#1d3341;--ink:#eaf4f8;-blue:#6bb3dc;-green:#6fcaa2;--plum:#b79be0;--ok:#21493a;--soft:#2b4656}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Lexend,Verdana,Arial,sans-serif}
+main{max-width:720px;margin:0 auto;padding:16px}
+h1{font-size:1.9rem;margin:8px 0 4px;text-align:center}
+p.sub{text-align:center;margin:0 0 18px;font-size:1.1rem}
+.menu{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.menu button{border:0;border-radius:24px;padding:22px 10px;font:800 1.25rem Lexenddana,Sans-serif;color:#fff;cursor:pointer;min-height:130px;display:flex-flex;flex-direction:column;align-items:centerjustify-content
+.menu button span{font-size:2.6rem}
+.menu button small{font-weight:400;font-size:.95rem}
+.m1,.m2{background:var(-blue)}.m3,.m4{background:var(--plum)}
+button:focus-visible{outline:5px solid var(--sun);outline-offset:3px}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:8px;mar-ginbottom:12px}
+.pill{border:0;border-radius:999px;background:var(-soft);color:var(--ink);font:600re Lexend,Verdana,sans-serif;padding:12px:18px;cursor:pointer;min-height:48px}
+.dots{display:flex;gap:6px;font-size:1.5rem}
+.card{background:var(-card);border-radius:28px;padding:20px;text-align:center}
+.q{font-size:1.4rem;font-weight:600;margin:0 0 10px}
+.pic{font-size:3.4rem;line-height:1.25;min-height:150px;display:flex;flex-wrap:w;rapjustify-content:center;align-items:center;gap:4px;margin:6px 0 14px}
+.pic.big{font-size:6.5rem}
+.sum{font-size:2.6rem;font-weight:800;margin:6px 0}
+.opts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.opt{border:4px solid var(--soft);background:var(--card);color:var(--ink);border-radius:22p;xfont:800 2.4rem Lexend,Verdana,sans-serif;min-height:96px;cursor:pointer}
+.opt.word{font-size:1.9rem}
+.opt:hover{border-color:var(-blue)}
+.opt.no{opacity:.35;pointer-events:none}
+.opt.yes{background:var(--ok);border-color:var(--green)}
+.msg{font-size:1.5rem;font-weight:600;min-height:2.2rem;margin:14px 0 6px}
+.next{border:0;border-radius:22px;background:var(--green);color:#fff;font:800 1.5 Lexmend,Verdana,sans-serif;padding:16px 36px;min-height:64px;cursor:pointer}
+.stars{font-size:2.4rem;margin:10px 0;word-break:break-all}
+.row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:10p}
+.set{font-size:1rem;margin-top:18px;text-align:center}
+.set label{margin:0 8px;white-space:nowrap}
+.set select{font:inherit;padding:6px;border-radius:10px}
+@media (prefers-reduced-motion:no-preference){.yes{animation:pop .35s}@keyframes pop{50%{transform:scale(1.08)}}}
+@media (max-width:420px){.pic{font-size:2.6rem}.pic.big{font-size:5rem}.opt{font-size:2rem}}
 </style>
-<script src="https://cdn.jsdelivr.net/npm/blockly@10.4.3/blockly.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/blockly@10.4.3/blocks_compressed.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/blockly@10.4.3/python_compressed.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/blockly@10.4.3/msg/en.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 </head>
 <body>
-<header><div class="hl"><img class="logo" src="data:image/png;base64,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" alt="SBS Rangsit, an Arthit Ourairat Institution"><div><div class="brand">SBS Rangsit <span>ROBOTICS</span> | DRONE ACADEMY</div><div class="sub">Browser-based 3D programming simulator · Prototype 0.3</div></div></div><div class="pill">VIRTUAL FLIGHT ONLY</div></header>
-<main>
-<div id="pilotBar" class="panel pilot" style="display:none"><strong>PILOT</strong><input id="nick" placeholder="Name (optional)" maxlength="20" aria-label="Name"><select id="yr" aria-label="Year level"></select><input id="cls" placeholder="Class" maxlength="6" style="width:100px" aria-label="Class"><button id="pdfBtn">⬇ PDF report</button><button id="mailBtn">✉ Email score</button></div>
-<div class="topline"><div><h1 id="mTitle">Mission 01</h1><div class="desc">Program the drone, run your sequence, and land on the target pad.</div></div>
-<div class="actions"><select id="missionSel" aria-label="Mission"></select><button id="resetBtn">↺ Reset</button><button id="runBtn" class="primary">▶ Run mission</button><button id="stopBtn" disabled>■ Stop</button><button id="revBtn">🔑 Reveal answer</button><button id="fsBtn">⛶ Full screen</button><button id="pilotBtn">👤 Pilot</button></div></div>
-<div id="pwRow" class="panel pilot" style="display:none"><strong>Password</strong><input id="pw" type="password" placeholder="Enter password" autocomplete="off" aria-label="Password"><button id="pwOk">Reveal</button><span id="pwMsg" class="hint"></span></div>
-<div id="teacherBar" class="actions" style="display:none;margin-bottom:12px"><span class="hint" style="align-self:center">👩‍🏫 Teacher mode</span><button id="solBtn">Show solution</button><button id="runSolBtn">Run solution</button><button id="clrBtn">Clear leaderboard</button></div>
-<div class="layout">
-<section class="panel"><div class="panelhead"><strong>DRONE PROGRAM</strong><div class="modebar"><button id="blocksTab" class="selected">Blocks</button><button id="pythonTab">Python</button><button id="eraseBtn">🗑 Erase</button></div></div>
-<div id="blocklyDiv"></div>
-<div id="pythonPanel"><p class="hint">Safe classroom command parser (not a full Python interpreter). Supports <code>for i in range(n):</code> loops with indented commands.</p><textarea id="pythonCode" class="code" spellcheck="false"></textarea><p class="hint">Commands: takeoff(), move_forward(m), turn_left(deg), turn_right(deg), move_up(m), move_down(m), land()</p></div>
-<div class="panelhead"><span class="hint" id="modeHint">Drag blocks into the workspace, then press Run mission.</span><button id="showCodeBtn">Show generated Python</button></div>
-<div id="generatedWrap" style="display:none;padding:12px"><pre id="generatedCode" class="code" style="height:auto;min-height:80px;white-space:pre-wrap;margin:0"></pre></div>
-</section>
-<section class="panel"><div class="panelhead"><strong>3D FLIGHT ZONE</strong><span class="hint">Drag to rotate</span></div><div class="viewwrap"><canvas id="scene"></canvas><div class="hud"><span>MISSION <b id="hudM">01</b></span><span>STATUS <b id="flightStatus">READY</b></span><span>RINGS <b id="hudR">0/0</b></span></div><div id="res" class="res" style="display:none" role="status"></div></div>
-<div class="status"><div class="stat"><label>ALTITUDE</label><strong id="alt">0.0 m</strong></div><div class="stat"><label>POSITION X / Z</label><strong id="pos">0.0 / 0.0</strong></div><div class="stat"><label>SCORE</label><strong id="score">—</strong></div><div class="stat"><label>STARS</label><strong id="stars">—</strong></div><div class="stat"><label>FLIGHT TIME</label><strong id="tm">0.0 s</strong></div></div></section>
-</div>
-<div class="bottom">
-<section class="panel"><div class="panelhead"><strong>MISSION BRIEF</strong><span class="hint" id="mLvl"></span></div><div class="cardbody"><div class="mt" id="mName"></div><div class="mx" id="mBrief"></div></div></section>
-<section class="panel"><div class="panelhead"><strong>FLIGHT LOG</strong><span class="hint">Latest events</span></div><div class="cardbody"><div id="log" class="log">[SBS] Simulator ready.</div></div></section>
-</div>
-<section id="lbPanel" class="panel" style="margin-top:14px"><div class="panelhead"><strong>CLASS LEADERBOARD</strong></div><div class="cardbody"><div id="lb" class="mx">Loading…</div></div></section>
-<div class="foot">Scoring: land on pad 50 · fly through rings 30 · few blocks 10 · no crash 10. Timed missions: pad 40 · rings 30 · blocks 10 · time 10 · no crash 10. Stars: 30 / 60 / 90. No real drone is connected; commands affect only the virtual scene.</div>
-</main>
-<xml id="toolbox" style="display:none">
-<category name="Flight" colour="#38bdf8"><block type="drone_takeoff"></block><block type="drone_forward"></block><block type="drone_turn"></block><block type="drone_altitude"></block><block type="drone_land"></block></category>
-<category name="Loops" colour="#a78bfa"><block type="controls_repeat_ext"><value name="TIMES"><shadow type="math_number"><field name="NUM">4</field></shadow></value></block><block type="math_number"></block></category>
-</xml>
+<main id="app"></main>
 <script>
-const MS=[
-{n:'Delivery Run',lvl:'Beginner · Years 1–3',pad:[3,3],rings:[[0,2,5]],towers:[],par:5,
- brief:'Take off, fly forward through the orange ring, turn right and land on the green pad.<br><br><b>Teacher prompt:</b> What happens if you change the order of the commands?'},
-{n:'Zig-Zag Slalom',lvl:'Beginner · Years 3–5',pad:[4,0],rings:[[0,2,4],[4,2,4],[4,2,0]],towers:[[-3,4,1.5,3]],par:7,
- brief:'Fly through all three rings: forward, turn right, forward, turn left, forward. Then land on the pad.<br><br><b>Teacher prompt:</b> Which turn changes the drone’s heading back to the first direction?'},
-{n:'Skyscraper Hop',lvl:'Intermediate · Years 5–7',pad:[0,-2],rings:[[0,6,3]],towers:[[0,3,2.2,5]],par:4,
- brief:'A tower blocks the straight path at low altitude. Climb above it (use <b>change altitude</b>), pass the ring, then land beyond the tower.<br><br><b>Teacher prompt:</b> How high is high enough? Test it.'},
-{n:'Square Patrol (Loops)',lvl:'Intermediate · Years 6–8',pad:[0,8],rings:[[0,2,4],[4,2,4],[4,2,8]],towers:[],par:5,
- brief:'Patrol a 4 m square and land where you started. A <b>repeat 4</b> loop needs only 5 blocks.<br><br><b>Teacher prompt:</b> Why does the loop need the same turn each time? What angle is each corner?'},
-{n:'FPV Gate Run',lvl:'Advanced · Year 9 · Timed',pad:[4,5],rings:[[0,2,5],[0,3.5,1],[4,3.5,1],[4,2,5]],towers:[[2,4,1.5,3]],par:10,tp:14,
- brief:'Race through four gates: low, climb, across, then drop back down and land on the pad. <b>Flight time counts!</b><br><br><b>Teacher prompt:</b> Which commands cost the most time? Can you reorder to save seconds?'},
-{n:'Staircase Climb',lvl:'Advanced · Year 10 · Loops + Timer',pad:[0,-4],rings:[[0,3,5],[0,4,2],[0,5,-1],[0,6,-4]],towers:[[0,3,2,2.5]],par:5,tp:11,
- brief:'Four gates rise like stairs, and a low wall blocks a straight dash. Use a <b>repeat</b> loop with a forward + climb pattern.<br><br><b>Teacher prompt:</b> What is the repeating pattern? How many blocks does the loop save?'},
-{n:'Racing Circuit',lvl:'Expert · Year 11 · Loops + Timer',pad:[0,8],rings:[[0,2,5],[2,2,2],[4,2,5],[2,2,8]],towers:[[2,5,1.5,4]],par:7,tp:14,
- brief:'Lap a 6 × 4 m rectangle through four gates and land back on the start pad before the time par. Find the shortest program <i>and</i> the fastest lap.<br><br><b>Teacher prompt:</b> Could you generalise the loop for any rectangle? Which variable would you add in text-based Python?'}];
-const SOL=[['t',['f',5],['r',90],['f',3],'L'],['t',['f',4],['r',90],['f',4],['l',90],['f',4],'L'],['t',['u',4],['f',10],'L'],['t',['rep',4,[['f',4],['r',90]]],'L'],
-['t',['f',3],['u',1.5],['f',4],['r',90],['f',4],['u',-1.5],['r',90],['f',4],'L'],['t',['rep',4,[['f',3],['u',1]]],'L'],['t',['rep',2,[['f',6],['r',90],['f',4],['r',90]]],'L']];
-// ---------- procedural missions 8-100 (built from a known solution, so always solvable) ----------
-function rng(s){return function(){s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
-function expand(L,o){o=o||[];for(const it of L){if(it==='t')o.push({cmd:'takeoff'});else if(it==='L')o.push({cmd:'land'});else if(it[0]==='rep'){for(let i=0;i<it[1];i++)expand(it[2],o)}else{const k=it[0];o.push(k==='f'?{cmd:'move_forward',value:it[1]}:k==='r'?{cmd:'turn_right',value:it[1]}:k==='l'?{cmd:'turn_left',value:it[1]}:it[1]<0?{cmd:'move_down',value:-it[1]}:{cmd:'move_up',value:it[1]})}}return o}
-function cnt(L){return L.reduce((a,it)=>a+(it==='t'||it==='L'?1:it[0]==='rep'?1+cnt(it[2]):1),0)}
-function trace(L){const pts=[],ends=[];let x=0,z=8,y=0,yaw=0,ok=true,t=0;const P=()=>pts.push({x,y,z});P();
-const ramp=ty=>{const y0=y,n=Math.max(1,Math.ceil(Math.abs(ty-y0)/.25));for(let i=1;i<=n;i++){y=y0+(ty-y0)*i/n;P()}};
-for(const c of expand(L)){t+=cmdTime(c);const v=c.value;
-if(c.cmd==='takeoff')ramp(2);else if(c.cmd==='land')ramp(0);
-else if(c.cmd==='turn_right')yaw+=v*Math.PI/180;else if(c.cmd==='turn_left')yaw-=v*Math.PI/180;
-else if(c.cmd==='move_up'||c.cmd==='move_down'){const ny=y+(c.cmd==='move_up'?v:-v);if(ny>8||ny<1.5)ok=false;ramp(Math.max(0,Math.min(8,ny)))}
-else{const n=Math.ceil(v/.25),x0=x,z0=z;for(let i=1;i<=n;i++){x=x0+Math.sin(yaw)*v*i/n;z=z0-Math.cos(yaw)*v*i/n;P()}if(Math.abs(x)>15||z>15||z<-15)ok=false;ends.push({x:+x.toFixed(2),y:+y.toFixed(2),z:+z.toFixed(2)})}}
-return {pts,ends,fin:{x:+x.toFixed(2),z:+z.toFixed(2)},ok,time:t}}
-function hit(t,p,m){return Math.abs(p.x-t[0])<t[2]/2+.45+m&&Math.abs(p.z-t[1])<t[2]/2+.45+m&&p.y<t[3]+m}
-function genMission(k){const r=rng(k*7919+13),R=(a,b)=>a+Math.floor(r()*(b-a+1)),pick=a=>a[Math.floor(r()*a.length)];
-const legs=Math.min(7,2+Math.floor((k-8)/14)),alt=k>=20,timed=k>=30,loops=k>=45&&r()<.6;let L=null;
-if(loops){for(let i=0;i<14&&!L;i++){const a=R(2,4),ty=R(0,3),d=pick(['r','l']),e=d==='r'?'l':'r';
-const pat=ty===0?[['f',a],[d,90]]:ty===1?[['f',a],['u',1]]:ty===2?[['f',a],[d,90],['f',a],[e,90]]:[['f',a],[d,90],['f',a+1],[d,90]];
-const c=['t'];if(R(0,1))c.push(['f',2]);c.push(['rep',ty===3?2:R(2,4),pat],'L');if(trace(c).ok)L=c}}
-for(let i=0;i<40&&!L;i++){const c=['t'];for(let j=0;j<legs;j++){if(j)c.push([pick(['r','l']),90]);if(alt&&r()<.6)c.push(['u',pick([1,1.5,2,-1])]);c.push(['f',R(2,6)])}c.push('L');if(trace(c).ok)L=c}
-if(!L)L=['t',['f',3],'L'];
-const tr=trace(L),seen={},rings=[];tr.ends.forEach(e=>{const key=e.x+','+e.y+','+e.z;if(!seen[key]){seen[key]=1;rings.push([e.x,e.y,e.z])}});
-const T=[],okT=(t,m)=>!tr.pts.some(p=>hit(t,p,m))&&Math.hypot(t[0],t[1]-8)>3&&Math.hypot(t[0]-tr.fin.x,t[1]-tr.fin.z)>2&&T.every(o=>Math.hypot(o[0]-t[0],o[1]-t[1])>2.5);
-let over=0;if(alt){const hi=tr.pts.filter(p=>p.y>=3.2),w=Math.min(3,1+Math.floor(k/25));for(let i=0;i<40&&over<w&&hi.length;i++){const p=pick(hi),t=[+p.x.toFixed(1),+p.z.toFixed(1),1.6,+(p.y-.9).toFixed(1)];if(okT(t,.3)){T.push(t);over++}}}
-const nd=Math.min(2+Math.floor((k-8)/12),7);let d=0;for(let i=0;i<80&&d<nd;i++){const t=[R(-14,14),R(-14,12),+(1.2+r()).toFixed(1),R(2,5)];if(okT(t,.4)){T.push(t);d++}}
-const P=['What pattern repeats in your path?','Which block could you remove without changing the route?','Can you estimate the flight time before you run it?','Which obstacle forced your route?','How would you debug a crash step by step?'];
-const rg=rings.slice(0,6);
-return {m:{n:'Sector '+k,lvl:(k<30?'Year 9':k<60?'Year 10':'Year 11')+' · '+(loops?'Loops':'Flight')+(timed?' · Timed':''),pad:[tr.fin.x,tr.fin.z],rings:rg,towers:T,par:cnt(L),tp:timed?Math.ceil(tr.time*1.12+.5):undefined,
-brief:'Fly through '+rg.length+' gate'+(rg.length>1?'s':'')+' and land on the pad. '+(over?'Some towers are tall: check your altitude. ':'')+(loops?'Look for a repeating pattern; a <b>repeat</b> block saves blocks. ':'')+(timed?'Beat the time par!':'')+'<br><br><b>Teacher prompt:</b> '+pick(P)},sol:L}}
-for(let k=8;k<=100;k++){const g=genMission(k);MS.push(g.m);SOL.push(g.sol)}
-const $=id=>document.getElementById(id);
-Blockly.defineBlocksWithJsonArray([
-{type:'drone_takeoff',message0:'take off',previousStatement:null,nextStatement:null,colour:25},
-{type:'drone_forward',message0:'move forward %1 meters',args0:[{type:'field_number',name:'DIST',value:5,min:0.5,max:20,precision:0.5}],previousStatement:null,nextStatement:null,colour:210},
-{type:'drone_turn',message0:'turn %1 %2 degrees',args0:[{type:'field_dropdown',name:'DIR',options:[['right','RIGHT'],['left','LEFT']]},{type:'field_number',name:'DEG',value:90,min:15,max:180,precision:15}],previousStatement:null,nextStatement:null,colour:45},
-{type:'drone_altitude',message0:'change altitude %1 meters',args0:[{type:'field_number',name:'ALT',value:1,min:-3,max:5,precision:0.5}],previousStatement:null,nextStatement:null,colour:160},
-{type:'drone_land',message0:'land',previousStatement:null,nextStatement:null,colour:5}]);
-const G=Blockly.Python.forBlock;
-G.drone_takeoff=()=>'takeoff()\n';
-G.drone_forward=b=>'move_forward('+b.getFieldValue('DIST')+')\n';
-G.drone_turn=b=>'turn_'+b.getFieldValue('DIR').toLowerCase()+'('+b.getFieldValue('DEG')+')\n';
-G.drone_altitude=b=>{const n=Number(b.getFieldValue('ALT'));return (n<0?'move_down('+(-n):'move_up('+n)+')\n'};
-G.drone_land=()=>'land()\n';
-const ws=Blockly.inject('blocklyDiv',{toolbox:$('toolbox'),trashcan:true,scrollbars:true,renderer:'zelos',zoom:{controls:false,wheel:false,pinch:false,startScale:1,maxScale:1,minScale:1}});
-const STARTER='<xml xmlns="https://developers.google.com/blockly/xml"><block type="drone_takeoff" x="30" y="30"><next><block type="drone_forward"><field name="DIST">5</field><next><block type="drone_turn"><field name="DIR">RIGHT</field><field name="DEG">90</field><next><block type="drone_forward"><field name="DIST">3</field><next><block type="drone_land"></block></next></block></next></block></next></block></next></block></xml>';
-let simT=0,mode='blocks',running=false,token=0,cur=0,crashed=false,got=[],best={};
-try{best=JSON.parse(localStorage.getItem('sbsDroneBest')||'{}')}catch(e){best={}}
-function log(s){const el=$('log');el.textContent+='\n'+s;el.scrollTop=el.scrollHeight}
-function starStr(n){return '★'.repeat(n)+'☆'.repeat(3-n)}
-function fillSel(){$('missionSel').innerHTML=MS.map((m,i)=>'<option value="'+i+'"'+(i===cur?' selected':'')+'>'+(i+1)+' · '+m.n+'  '+starStr(best[i]||0)+'</option>').join('')}
-function setMode(m){mode=m;$('blocksTab').classList.toggle('selected',m==='blocks');$('pythonTab').classList.toggle('selected',m==='python');$('blocklyDiv').style.display=m==='blocks'?'block':'none';$('pythonPanel').style.display=m==='python'?'block':'none';$('modeHint').textContent=m==='blocks'?'Drag blocks into the workspace, then press Run mission.':'Edit the commands, then press Run mission.';if(m==='blocks')setTimeout(()=>Blockly.svgResize(ws),20)}
-$('blocksTab').onclick=()=>setMode('blocks');$('pythonTab').onclick=()=>setMode('python');
-$('showCodeBtn').onclick=()=>{const w=$('generatedWrap');w.style.display=w.style.display==='none'?'block':'none';$('generatedCode').textContent=Blockly.Python.workspaceToCode(ws)||'# Add drone blocks to generate code.'};
-function parseCmd(line){const m=line.match(/^(takeoff|land|move_forward|turn_left|turn_right|move_up|move_down)\s*\((.*?)\)\s*$/);if(!m)throw Error('Unsupported line: '+line);let n=null;if(m[2].trim()!==''){n=Number(m[2]);if(!Number.isFinite(n))throw Error('Expected a number in: '+line)}const nl=m[1]==='takeoff'||m[1]==='land';if(nl&&n!==null)throw Error(m[1]+'() takes no argument.');if(!nl&&n===null)throw Error(m[1]+' needs a number.');if(n!==null&&Math.abs(n)>20)throw Error('Keep values within 20.');return {cmd:m[1],value:n===null?undefined:n}}
-function parsePython(src){const out=[];let loop=null,lines=0;const flush=()=>{if(loop){for(let i=0;i<loop.n;i++)out.push(...loop.body);loop=null}};
-for(const raw of src.split(/\r?\n/)){const line=raw.trim();if(!line||line[0]==='#')continue;lines++;const ind=/^\s/.test(raw);if(!ind)flush();
-const f=line.match(/^for\s+\w+\s+in\s+range\(\s*(\d+)\s*\)\s*:$/);if(f&&!ind){loop={n:Math.min(10,+f[1]),body:[]};continue}
-const c=parseCmd(line);if(ind){if(!loop)throw Error('Unexpected indent: '+line);loop.body.push(c)}else out.push(c)}
-flush();return {cmds:out,used:lines}}
-function blockProgram(){const out=[];function walk(b){while(b){const t=b.type;if(t==='drone_takeoff')out.push({cmd:'takeoff'});else if(t==='drone_forward')out.push({cmd:'move_forward',value:Number(b.getFieldValue('DIST'))});else if(t==='drone_turn')out.push({cmd:'turn_'+b.getFieldValue('DIR').toLowerCase(),value:Number(b.getFieldValue('DEG'))});else if(t==='drone_altitude'){const n=Number(b.getFieldValue('ALT'));out.push({cmd:n<0?'move_down':'move_up',value:Math.abs(n)})}else if(t==='drone_land')out.push({cmd:'land'});else if(t==='controls_repeat_ext'){const n=b.getInputTargetBlock('TIMES');const c=n?Math.max(0,Math.min(10,Number(n.getFieldValue('NUM'))||0)):1;const inner=b.getInputTargetBlock('DO');for(let i=0;i<c;i++)walk(inner)}b=b.getNextBlock()}}
-ws.getTopBlocks(true).forEach(walk);return {cmds:out,used:ws.getAllBlocks(false).filter(b=>!b.isShadow()).length}}
-// ---------- 3D ----------
-let scene,camera,renderer,drone,props=[],dyn,ringMeshes=[],theta=Math.PI/4,phi=1,radius=25;
-const S={x:0,z:8,y:0,yaw:0,landed:true,up:false};
-const mat=(c,o)=>new THREE.MeshStandardMaterial(Object.assign({color:c},o||{}));
-function makeDrone(){const g=new THREE.Group(),w=new THREE.Group();g.add(w);
-const gray=mat(0x59606e,{roughness:.7}),dark=mat(0x1a1f2b,{roughness:.5}),org=mat(0xe8532f,{roughness:.45}),ductM=new THREE.MeshStandardMaterial({color:0x59606e,roughness:.7,side:THREE.DoubleSide});
-const base=new THREE.Mesh(new THREE.BoxGeometry(1.05,.04,1.05),gray);base.position.y=-.02;w.add(base);
-for(const [x,z] of [[-.45,-.45],[.45,-.45],[-.45,.45],[.45,.45]]){
-const duct=new THREE.Mesh(new THREE.CylinderGeometry(.33,.3,.24,24,1,true),ductM);duct.position.set(x,.1,z);w.add(duct);
-const lip=new THREE.Mesh(new THREE.TorusGeometry(.33,.025,8,24),gray);lip.rotation.x=Math.PI/2;lip.position.set(x,.22,z);w.add(lip);
-const motor=new THREE.Mesh(new THREE.CylinderGeometry(.07,.07,.07,12),org);motor.position.set(x,.08,z);w.add(motor);
-const pg=new THREE.Group();pg.position.set(x,.13,z);for(let k=0;k<2;k++){const b=new THREE.Mesh(new THREE.BoxGeometry(.5,.012,.07),dark);b.rotation.y=k*Math.PI/2;pg.add(b)}w.add(pg);props.push(pg)}
-const canopy=new THREE.Mesh(new THREE.SphereGeometry(.3,20,12),org);canopy.scale.set(1.1,.55,1.5);canopy.position.set(0,.12,.02);w.add(canopy);
-const cm=new THREE.Mesh(new THREE.CylinderGeometry(.09,.09,.1,16),dark);cm.rotation.x=Math.PI/2;cm.position.set(0,.14,-.34);w.add(cm);
-const lens=new THREE.Mesh(new THREE.CircleGeometry(.055,16),mat(0x3b82f6,{emissive:0x0a2a66}));lens.position.set(0,.14,-.4);lens.rotation.y=Math.PI;w.add(lens);
-w.position.y=-.1;return g}
-function cam(){camera.position.set(radius*Math.sin(phi)*Math.sin(theta),radius*Math.cos(phi),radius*Math.sin(phi)*Math.cos(theta));camera.lookAt(0,1,0)}
-function init3D(){const canvas=$('scene');scene=new THREE.Scene();scene.background=new THREE.Color(0xdce9f2);scene.fog=new THREE.Fog(0xdce9f2,24,65);camera=new THREE.PerspectiveCamera(50,1,.1,150);cam();
-renderer=new THREE.WebGLRenderer({canvas,antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));
-scene.add(new THREE.HemisphereLight(0xffffff,0x71809a,.8));const sun=new THREE.DirectionalLight(0xffffff,.8);sun.position.set(8,15,7);scene.add(sun);
-const ground=new THREE.Mesh(new THREE.PlaneGeometry(48,48),mat(0xc5d8c5,{roughness:1}));ground.rotation.x=-Math.PI/2;ground.position.y=-.12;scene.add(ground);
-const grid=new THREE.GridHelper(48,24,0x6c907e,0xabc1b1);grid.position.y=-.1;scene.add(grid);
-for(let i=0;i<10;i++){const h=1+((i*37)%30)/10,w=1+((i*13)%12)/10;const b=new THREE.Mesh(new THREE.BoxGeometry(w,h,w),mat([0xb8c7d8,0xe0c7ad,0x9db7c9][i%3]));b.position.set(-22+(i%5)*11,h/2,-21-Math.floor(i/5)*2);scene.add(b)}
-dyn=new THREE.Group();scene.add(dyn);drone=makeDrone();drone.position.set(0,.25,8);scene.add(drone);
-const ptrs=new Map();let pd=0;const cl=(v,a,b)=>Math.max(a,Math.min(b,v));const pdist=()=>{const [a,b]=[...ptrs.values()];return Math.hypot(a.x-b.x,a.y-b.y)};
-canvas.addEventListener('pointerdown',e=>{ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});canvas.setPointerCapture(e.pointerId);if(ptrs.size===2)pd=pdist()});
-const pup=e=>{ptrs.delete(e.pointerId);pd=0};canvas.addEventListener('pointerup',pup);canvas.addEventListener('pointercancel',pup);
-canvas.addEventListener('pointermove',e=>{const p=ptrs.get(e.pointerId);if(!p)return;const ox=p.x,oy=p.y;p.x=e.clientX;p.y=e.clientY;
-if(ptrs.size===2){const d=pdist();pd=d;cam()}
-else if(ptrs.size===1){theta-=(e.clientX-ox)*.008;phi=cl(phi+(e.clientY-oy)*.008,.25,1.45);cam()}});
-
-function resize(){const r=canvas.getBoundingClientRect();renderer.setSize(r.width,r.height,false);camera.aspect=r.width/r.height;camera.updateProjectionMatrix()}
-new ResizeObserver(resize).observe(canvas);resize();
-(function frame(){requestAnimationFrame(frame);props.forEach(p=>p.rotation.y+=.3);ringMeshes.forEach((r,i)=>{if(!got[i])r.rotation.z=Math.sin(Date.now()*.003)*.1});renderer.render(scene,camera)})()}
-function buildMission(){while(dyn.children.length)dyn.remove(dyn.children[0]);ringMeshes=[];const m=MS[cur];
-m.towers.forEach(t=>{const b=new THREE.Mesh(new THREE.BoxGeometry(t[2],t[3],t[2]),mat(0x8a6f9e));b.position.set(t[0],t[3]/2,t[1]);dyn.add(b)});
-const pad=new THREE.Mesh(new THREE.CylinderGeometry(1.3,1.3,.12,32),mat(0x16a34a));pad.position.set(m.pad[0],0,m.pad[1]);dyn.add(pad);
-const pr=new THREE.Mesh(new THREE.TorusGeometry(.85,.07,8,32),mat(0xffffff));pr.rotation.x=Math.PI/2;pr.position.set(m.pad[0],.08,m.pad[1]);dyn.add(pr);
-m.rings.forEach(r=>{const t=new THREE.Mesh(new THREE.TorusGeometry(.85,.08,8,24),mat(0xff8a24,{emissive:0x331400}));t.position.set(r[0],r[1],r[2]);dyn.add(t);ringMeshes.push(t)})}
-function updateHud(){$('alt').textContent=S.y.toFixed(1)+' m';$('pos').textContent=S.x.toFixed(1)+' / '+S.z.toFixed(1);$('hudR').textContent=got.filter(Boolean).length+'/'+MS[cur].rings.length}
-function resetDrone(say){hideRes();simT=0;$('tm').textContent='0.0 s';S.x=0;S.z=8;S.y=0;S.yaw=0;S.landed=true;S.up=false;crashed=false;got=MS[cur].rings.map(()=>false);ringMeshes.forEach(r=>r.material.color.setHex(0xff8a24));drone.position.set(0,.25,8);drone.rotation.y=0;updateHud();$('score').textContent='—';$('stars').textContent='—';$('flightStatus').textContent='READY';if(say)log('[RESET] Drone returned to base.')}
-function loadMission(i){cur=i;try{localStorage.setItem('sbsDroneCur',String(i))}catch(e){}const m=MS[i];buildMission();$('mTitle').textContent='Mission '+String(i+1).padStart(2,'0')+' — '+m.n;$('hudM').textContent=String(i+1).padStart(2,'0');$('mName').textContent=m.n;$('mLvl').textContent=m.lvl;$('mBrief').innerHTML=m.brief;
-ws.clear();if(i===0)Blockly.Xml.domToWorkspace(Blockly.utils.xml.textToDom(STARTER),ws);
-$('pythonCode').value=i===0?'takeoff()\nmove_forward(5)\nturn_right(90)\nmove_forward(3)\nland()':'# Write your program here\ntakeoff()\n';
-running=false;token++;$('runBtn').disabled=false;$('stopBtn').disabled=true;resetDrone(false);fillSel();log('[MISSION] '+m.n+' loaded.')}
-$('missionSel').onchange=e=>loadMission(Number(e.target.value));
-function check(){const px=drone.position.x,py=drone.position.y-.25,pz=drone.position.z;
-MS[cur].rings.forEach((r,i)=>{if(!got[i]&&Math.hypot(px-r[0],py-r[1],pz-r[2])<1.2){got[i]=true;ringMeshes[i].material.color.setHex(0x16a34a);log('[RING] Ring '+(i+1)+' cleared!');updateHud()}});
-for(const t of MS[cur].towers){const h=t[2]/2+.45;if(Math.abs(px-t[0])<h&&Math.abs(pz-t[1])<h&&py<t[3]){crashed=true;log('[CRASH] Hit a tower!');return}}}
-function anim(dest,dur,tk){const s={x:drone.position.x,y:drone.position.y-.25,z:drone.position.z},e={x:dest.x??S.x,y:dest.y??S.y,z:dest.z??S.z};const t0=performance.now();
-return new Promise(res=>{function f(now){if(tk!==token||!running)return res(false);const p=Math.min(1,(now-t0)/dur),k=p*p*(3-2*p);drone.position.set(s.x+(e.x-s.x)*k,s.y+(e.y-s.y)*k+.25,s.z+(e.z-s.z)*k);S.x=s.x+(e.x-s.x)*k;S.z=s.z+(e.z-s.z)*k;S.y=s.y+(e.y-s.y)*k;updateHud();check();if(crashed)return res(false);if(p<1)requestAnimationFrame(f);else{S.x=e.x;S.z=e.z;S.y=e.y;res(true)}}requestAnimationFrame(f)})}
-function cmdTime(c){const v=c.value||0;return c.cmd==='takeoff'?2:c.cmd==='land'?1.5:c.cmd==='move_forward'?v/3:c.cmd.startsWith('turn')?v/120:v/2}
-async function doCmd(c,tk){const ms=550;simT+=cmdTime(c);$('tm').textContent=simT.toFixed(1)+' s';
-if(c.cmd==='takeoff'){if(S.up)throw Error('Already airborne.');S.up=true;S.landed=false;log('[FLIGHT] Takeoff');await anim({y:2},ms,tk);return}
-if(c.cmd==='land'){if(!S.up)throw Error('Take off first.');log('[FLIGHT] Landing');await anim({y:0},ms,tk);if(!crashed)S.landed=true;return}
-if(!S.up||S.landed)throw Error('Take off before moving.');
-const d=Math.PI/180;let dest={};
-if(c.cmd==='turn_right')S.yaw+=c.value*d;else if(c.cmd==='turn_left')S.yaw-=c.value*d;
-else if(c.cmd==='move_forward'){dest.x=S.x+Math.sin(S.yaw)*c.value;dest.z=S.z-Math.cos(S.yaw)*c.value}
-else if(c.cmd==='move_up')dest.y=Math.min(8,S.y+c.value);else if(c.cmd==='move_down')dest.y=Math.max(0,S.y-c.value);
-drone.rotation.y=-S.yaw;log('[COMMAND] '+c.cmd+(c.value!==undefined?'('+c.value+')':''));await anim(dest,ms,tk)}
-function finish(used){const m=MS[cur];const n=got.filter(Boolean).length;
-if(crashed){$('flightStatus').textContent='CRASHED';$('score').textContent='0/100';$('stars').textContent=starStr(0);log('[FAIL] Crashed. Fly higher or change your path.');showRes(false,'Crashed! 💥','You hit a tower. Try flying higher or changing your path.',0,rec('Crashed'));return}
-if(!S.landed){$('flightStatus').textContent='STOPPED';log('[END] Program finished without landing.');showRes(false,'Mission not complete','Your program ended without landing. Add a land block at the end.',0,rec('Did not land'));return}
-const onPad=Math.hypot(S.x-m.pad[0],S.z-m.pad[1])<2.5;let sc=10+Math.round(30*n/m.rings.length)+(onPad?(m.tp?40:50):0)+(used<=m.par?10:used<=m.par+2?5:0)+(m.tp?(simT<=m.tp?10:simT<=m.tp*1.3?5:0):0);sc=Math.min(100,sc);
-const st=sc>=90?3:sc>=60?2:sc>=30?1:0;$('flightStatus').textContent=onPad?'LANDED ON PAD':'LANDED';$('score').textContent=sc+'/100';$('stars').textContent=starStr(st);
-log('[RESULT] '+(onPad?'On the pad! ':'Missed the pad. ')+n+'/'+m.rings.length+' rings · '+used+' blocks (par '+m.par+')'+(m.tp?' · '+simT.toFixed(1)+' s (par '+m.tp+')':'')+' · score '+sc);submit(sc,simT);
-const win=onPad&&n===m.rings.length;showRes(win,win?'Mission complete! 🎉':'Mission not complete',(onPad?'':'You missed the landing pad. ')+(n<m.rings.length?'Rings cleared: '+n+'/'+m.rings.length+'. ':'')+'Score '+sc+'/100'+(m.tp?' · '+simT.toFixed(1)+' s (par '+m.tp+')':''),st,rec(sc+'/100 '+starStr(st)+(m.tp?' '+simT.toFixed(1)+'s':'')));
-if(st>(best[cur]||0)){best[cur]=st;try{localStorage.setItem('sbsDroneBest',JSON.stringify(best))}catch(e){}fillSel()}}
-async function execute(prog){if(running)return;running=true;const tk=++token;$('runBtn').disabled=true;$('stopBtn').disabled=false;resetDrone(false);$('flightStatus').textContent='RUNNING';log('[RUN] '+prog.cmds.length+' command(s).');
-for(const c of prog.cmds){if(tk!==token||!running||crashed)break;try{await doCmd(c,tk)}catch(e){log('[ERROR] '+e.message);break}}
-if(tk===token){running=false;$('runBtn').disabled=false;$('stopBtn').disabled=true;finish(prog.used)}}
-$('runBtn').onclick=()=>{if(!pilotOk(()=>$('runBtn').click()))return;curSol=solRun;solRun=false;try{const p=mode==='blocks'?blockProgram():parsePython($('pythonCode').value);if(!p.cmds.length)throw Error('Add at least one command first.');execute(p)}catch(e){log('[PROGRAM ERROR] '+e.message);$('flightStatus').textContent='CHECK CODE'}};
-$('stopBtn').onclick=()=>{running=false;token++;$('runBtn').disabled=false;$('stopBtn').disabled=true;$('flightStatus').textContent='STOPPED';log('[STOP] Program stopped.')};
-$('resetBtn').onclick=()=>{running=false;token++;$('runBtn').disabled=false;$('stopBtn').disabled=true;resetDrone(true)};
-function hideRes(){$('res').style.display='none'}
-function showRes(ok,title,msg,st,rt){const r=$('res');r.textContent='';r.className='res '+(ok?'ok':'bad');const h=document.createElement('div');h.className='rt';h.textContent=title;const s=document.createElement('div');s.className='rs';s.textContent=starStr(st);const p=document.createElement('div');p.textContent=msg;const b=document.createElement('div');b.className='rb';
-const a=document.createElement('button');a.textContent='↺ Try again';a.onclick=()=>{resetDrone(false)};b.appendChild(a);
-if(ok&&cur<MS.length-1){const n=document.createElement('button');n.textContent='Next mission →';n.className='primary';n.onclick=()=>{$('missionSel').value=cur+1;loadMission(cur+1)};b.appendChild(n)}
-const arr=[h,s,p];if(rt){const q=document.createElement('div');q.style.cssText='margin-top:10px;padding:8px;border-radius:8px;background:#0004;font-weight:700;word-break:break-word';q.textContent=rt;arr.push(q);log('[RECORD] '+rt);recs.push({t:new Date(),p:rt.split(' | ')})}arr.push(b);arr.forEach(x=>r.appendChild(x));r.style.display='block'}
-// ---------- teacher + leaderboard ----------
-function blk(L,i){i=i||0;if(i>=L.length)return '';const it=L[i],nx=blk(L,i+1),nt=nx?'<next>'+nx+'</next>':'';
-if(it==='t')return '<block type="drone_takeoff">'+nt+'</block>';if(it==='L')return '<block type="drone_land">'+nt+'</block>';const k=it[0];
-if(k==='f')return '<block type="drone_forward"><field name="DIST">'+it[1]+'</field>'+nt+'</block>';
-if(k==='r'||k==='l')return '<block type="drone_turn"><field name="DIR">'+(k==='r'?'RIGHT':'LEFT')+'</field><field name="DEG">'+it[1]+'</field>'+nt+'</block>';
-if(k==='u')return '<block type="drone_altitude"><field name="ALT">'+it[1]+'</field>'+nt+'</block>';
-return '<block type="controls_repeat_ext"><value name="TIMES"><shadow type="math_number"><field name="NUM">'+it[1]+'</field></shadow></value><statement name="DO">'+blk(it[2])+'</statement>'+nt+'</block>'}
-function loadSol(){ws.clear();Blockly.Xml.domToWorkspace(Blockly.utils.xml.textToDom('<xml xmlns="https://developers.google.com/blockly/xml">'+blk(SOL[cur]).replace('<block ','<block x="30" y="30" ')+'</xml>'),ws);$('pythonCode').value=Blockly.Python.workspaceToCode(ws);log('[TEACHER] Solution loaded.')}
-$('solBtn').onclick=()=>{if(uid)loadSol()};$('runSolBtn').onclick=()=>{if(running||!uid)return;loadSol();solRun=true;$('runBtn').click()};
-let db=null,uid=null;
-$('yr').add(new Option('Year',''));for(let i=1;i<=11;i++)$('yr').add(new Option('Year '+i,i));let solRun=false,curSol=false;
-let fsAPI=false;
-function pilotOk(){return true}
-function needName(){if($('nick').value.trim())return true;$('pilotBar').style.display='flex';log('[PILOT] Type your name first.');$('nick').focus();return false}
-$('pilotBtn').onclick=()=>{const b=$('pilotBar');b.style.display=b.style.display==='none'?'flex':'none';if(b.style.display==='flex')$('nick').focus()};
-$('eraseBtn').onclick=()=>{running=false;token++;$('runBtn').disabled=false;$('stopBtn').disabled=true;ws.clear();$('pythonCode').value='# Write your program here\n';if($('generatedWrap').style.display!=='none')$('generatedCode').textContent='# Add drone blocks to generate code.';resetDrone(false);log('[ERASE] Program cleared.')};
-['gesturestart','gesturechange','gestureend'].forEach(t=>document.addEventListener(t,e=>e.preventDefault()));
-function setFs(on){document.body.classList.toggle('fs',on);$('fsBtn').textContent=on?'✕ Exit full screen':'⛶ Full screen';setTimeout(()=>{Blockly.svgResize(ws);window.dispatchEvent(new Event('resize'))},80)}
-$('fsBtn').onclick=async()=>{if(!document.body.classList.contains('fs')){const el=document.documentElement,rq=el.requestFullscreen||el.webkitRequestFullscreen;try{if(rq&&!document.fullscreenElement&&!document.webkitFullscreenElement){await rq.call(el);fsAPI=true}}catch(e){fsAPI=false}setFs(true)}else{try{const ex=document.exitFullscreen||document.webkitExitFullscreen;if(ex&&(document.fullscreenElement||document.webkitFullscreenElement))await ex.call(document)}catch(e){}fsAPI=false;setFs(false)}};
-function fsChange(){if(fsAPI&&!document.fullscreenElement&&!document.webkitFullscreenElement){fsAPI=false;setFs(false)}}
-document.addEventListener('fullscreenchange',fsChange);document.addEventListener('webkitfullscreenchange',fsChange);
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('fs')&&!fsAPI&&$('pilotModal').style.display==='none')setFs(false)});
-const recs=[];const TEACHER_MAIL='john.e@sbs.ac.th';
-function recText(){return recs.map((x,i)=>(i+1)+'. '+x.t.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})+' - '+x.p[2]+': '+x.p[3]).join('\n')}
-const lat=s=>String(s).replace(/[^\x20-\x7E]/g,'?');
-async function makePdf(){if(!needName())return;if(!recs.length){log('[REPORT] Fly at least one mission first.');return}
-const J=window.jspdf&&window.jspdf.jsPDF;if(!J){log('[REPORT] PDF library did not load. Check your internet.');return}
-const nm=$('nick').value.trim(),d=new J({unit:'mm',format:'a4'});let y=20;
-try{d.addImage(document.querySelector('.logo').src,'PNG',14,10,60,14.7);y=36}catch(e){}
-d.setFontSize(18);d.text('Drone Academy - Flight Report',14,y);y+=9;d.setFontSize(12);
-d.text(lat('Pilot: '+nm+'    Year '+$('yr').value+'-'+$('cls').value.trim().toUpperCase()),14,y);y+=6;d.text('Date: '+new Date().toLocaleDateString(),14,y);y+=6;d.text('Flights recorded: '+recs.length,14,y);y+=10;
-d.setFont('helvetica','bold');d.text('Time',14,y);d.text('Mission',38,y);d.text('Result',62,y);d.line(14,y+2,196,y+2);y+=9;d.setFont('helvetica','normal');
-recs.forEach(x=>{if(y>270){d.addPage();y=20}d.text(x.t.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}),14,y);d.text(lat(x.p[2]),38,y);d.text(lat(x.p[3].replace(/[\u2605\u2606]+/,m=>(m.match(/\u2605/g)||[]).length+'/3 stars')),62,y);y+=7});
-y=Math.min(y+14,282);d.text('Teacher signature: ______________________',14,y);
-const fn='Drone-Report-'+(lat(nm).replace(/\W+/g,'_')||'pilot')+'.pdf';
-try{const dl=typeof claude!=='undefined'?await claude.use('downloads'):null;if(dl)await dl.save({filename:fn,data:d.output('blob')});else d.save(fn)}catch(e){try{d.save(fn)}catch(_){log('[REPORT] Could not save the PDF.')}}}
-function mailScore(){if(!needName())return;if(!recs.length){log('[EMAIL] Fly at least one mission first.');return}
-const nm=$('nick').value.trim(),sub='Drone Academy score - '+nm+' (Y'+$('yr').value+'-'+$('cls').value.trim().toUpperCase()+')';
-const a=document.createElement('a');a.href='mailto:'+TEACHER_MAIL+'?subject='+encodeURIComponent(sub)+'&body='+encodeURIComponent('Pilot: '+nm+'\nYear/Class: Y'+$('yr').value+'-'+$('cls').value.trim().toUpperCase()+'\n\n'+recText());a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove();
-log('[EMAIL] Opening your email app. If nothing opens, copy the [RECORD] lines and email them to '+TEACHER_MAIL+'.')}
-$('pdfBtn').onclick=makePdf;$('mailBtn').onclick=mailScore;
-const PW='00000000',revealed={};
-$('revBtn').onclick=()=>{const r=$('pwRow');r.style.display=r.style.display==='none'?'flex':'none';if(r.style.display==='flex')$('pw').focus()};
-function tryReveal(){if($('pw').value===PW){revealed[cur]=true;$('pw').value='';$('pwMsg').textContent='';$('pwRow').style.display='none';loadSol();log('[ANSWER] Answer revealed for mission '+(cur+1)+'. This mission will not count on the leaderboard.')}else{$('pwMsg').textContent='Wrong password.';$('pw').value=''}}
-$('pwOk').onclick=tryReveal;$('pw').onkeydown=e=>{if(e.key==='Enter')tryReveal()};
-function rec(res){return ($('nick').value.trim()||'?')+' | Y'+$('yr').value+'-'+$('cls').value.trim().toUpperCase()+' | M'+(cur+1)+' | '+res+(revealed[cur]?' (answer revealed)':'')}
-function renderLb(snap){const lb=$('lb');lb.textContent='';if(!snap.size){lb.textContent='No scores yet. Be the first to land!';return}const t=document.createElement('table');
-snap.docs.forEach((d,i)=>{const v=d.data()||{},m=v.m||{};const r=t.insertRow();[i+1,(v.name||'?')+' (Y'+(v.yr||'?')+'-'+(v.cls||'?')+')',(v.total||0)+' pts',Object.keys(m).length+'/100 missions · '+Object.values(m).filter(x=>x.s>=90).length+' x 3-star'].forEach((x,j)=>{const c=r.insertCell();c.textContent=x;if(j===1||j===2)c.style.fontWeight=700})});lb.appendChild(t)}
-async function submit(sc,t){if(!db||!uid||sc<=0||curSol||revealed[cur])return;try{const ref=db.collection('scores').doc(uid),s=await ref.get(),d=s.exists?s.data():{},m=Object.assign({},d.m||{}),o=m[cur+1];
-if(!o||sc>o.s||(sc===o.s&&t<o.t))m[cur+1]={s:sc,t:Math.round(t*10)/10};const total=Object.values(m).reduce((a,x)=>a+x.s,0);
-await ref.set({name:($('nick').value.trim()||'Anonymous').slice(0,20),yr:$('yr').value,cls:$('cls').value.trim().toUpperCase().slice(0,6),m:m,total:total});log('[LEADERBOARD] Score saved.')}catch(e){log('[LEADERBOARD] Could not save ('+(e.code||e.message)+').')}}
-$('clrBtn').onclick=async()=>{if(!db||!confirm('Clear the whole class leaderboard?'))return;try{const s=await db.collection('scores').get();await Promise.all(s.docs.map(d=>db.collection('scores').doc(d.id).delete()))}catch(e){log('[TEACHER] Clear failed ('+(e.code||e.message)+').')}};
-(async()=>{try{if(typeof claude==='undefined')throw 0;const u=await claude.use('user');db=await claude.use('db');if(u){uid=await u.id();if(uid&&u.canEdit&&u.canEdit()===true)$('teacherBar').style.display='flex'}
-if(db&&uid)db.collection('scores').orderBy('total','desc').limit(10).onSnapshot(renderLb,()=>{$('lb').textContent='Leaderboard unavailable.'});else $('lb').textContent='Leaderboard needs a signed-in claude.ai view.'}catch(e){$('lb').textContent='Leaderboard needs a signed-in claude.ai view.'}})();
-let sv=0;try{sv=Number(localStorage.getItem('sbsDroneCur'))||0}catch(e){}
-init3D();loadMission(sv>=0&&sv<MS.length?sv:0);
+var W=["cat","🐱"🐱",["dog","🐶",["sun",""‘️","""🚌",""🚌",""🐷",["hat","🎩","""🛏,""🛏",""🛏","🛏🛏,"🛏🛏
+var L=W.concat([["fish","🐟"],["apple","🍎"],["ball","⚽"],["egg","🥚"],["goat","🐐",["moon","🌙]]);
+var T=["⭐","🍎","🐟","🎈","🐥",🌸"];
+var S={sound:true,max:10,total:5,game:"",round:0,done:0,locked:false};
+var app=document.getElementById("app"));
+function R(n){return Math.floor(Math.random()*n}
+function pick(a){return a[R(a.length)]}
+function shuf(a){return a.slice().sort(function(){return Math.random()-.5}}}
+function say(t){if(! S.sound||! window.speechSynthesis)return;try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang="en-GB";u.rate=.8;speechSynthesis.speak(u)}catch(e){}}
+function menu(){
+ app.innerHTML='<h1>Play and Learn</h1><p class="sub">Pick a game</p><div class="menu">'+
+ '<button class="m1" data-g="count"><span>🔢/span>Count it<small>Maths</small></button>'+
+ '<button class="m2" data="add"><span>➕</span>Add it<small>Maths</small></button>'+
+ '<button class="m3" data-g="letter"><span>🔤</span>First letter<small>English</small></button>'+
+ '<button class="m4" data="word"><span>📖/span>Match the word<small>English</button></div>'+
+ '<div class="set"><label>Numbers up to <select id="mx"><option value="5">5</option><option value="10">10</option></select></label>'+
+ '<label>Rounds <select id="t"><option value="3">3</option><option value="5"><option><option value="8">8</option></select></label>'+
+ '<label><input type="checkbox" id="sn">Read aloud</label></div>';
+ var mx=document.getElementById("mx"),tt=document.getElementById("tt"),sn=document.getElementById("sn");
+ mx.value=S.max;tt.value=S.total;sn.checked=S.sound;
+ mx.onchange=function(){S.max=+mx.value};ttonchange=function(){S.total=+t.value};sn.onchange=function(){S.sound=sn.checked};
+ app.querySelectorAll(".menu button").forEach(function(b){b.onclick=function(){S.game=b.daset.g;S.round=0;S.done=0;play()}});
+}
+function bar(){
+ var d="";for(var i=0;i<S.total;i++)d+=i<S.done?" ⭐":"▫️";
+ Return '<div class="bar"><button class="pill" id="home">🏠 Home</button><div class="dos">'+d+'<<div><button class="pill" id="hear">"Hear</button><div>"
+}
+Function opts3(ans,pool){
+ var o=[ans];while(o.length<3){var c=pick(pool);if(o.indexOf(c)<0)o.push(c)}return shuf(o);
+}
+function play(){
+ if(S.round>=S.total){return end()}
+ S.locked=false;var q,pic,ans,os,say1,cls="";
+ var g=S.game,m=S.max;
+ if(g==="count"){var n=1+R(m);var t=pick(T);pic=Array(n+1).join(t);ansn;var pool=[];for(var i=1;i<=m;i++)pool.push(i);os=opts3(n,pool);q="mushow can count you?";say1=q}
+ Other(g=="add"){var a=1+R(m>5? 6:3),b=1+R(m>5? Math.min(5,10-a):Math.min(2,5-a));var t2=pick(T);
+  pic=Array(a+1).join(t2)+' <b>+</b>'+Array(b+1).join(t2);ans=a+b;var p2=[];for(var j=1;j<=(m>5? 10:5;j++)p2.push(j);os=opts3(ans,p2);
+  q=a+" plus "+b+" is...";say1=a+" plus "+b+". How many altogether?";pic+='<div style="width:100%" class="sum">'+a+' + '+b+' = ? </div>'}
+ else if(g==="letter"){var w=pick(L);pic=w[1];cls="big";ans=w[0][0];var="abcdefghijklmnopqrstuvwxyz".split("");os=opts3(ans,ab);q"What does letter it start with?";say1=q}
+ other{var w2=pick(W);pic=w2[1];cls="big";ans=w2[0];os=opts3(ans,W.map(function(x){return x[0]})));q="Which word the match?";say1=q}
+ var isW=g=="word";
+ app.innerHTML=bar()+'<div class="card"><p class="q">'+q+'<<<<<<<<<<<<div class="pic+cls+'" aria-label="picture">'+pic+'<div><div class="opts">'+
+  os.map(function(o){return '<button class="opt'+(isW?' word':'')+'" data-v="'+o+'">'+o+</button>'}).join("")+
+  '</div><div class="msg" id="msg" aria-live="polite"></div><div id="nx"></div></div>';
+ document.getElementById("home").onclick=function(){speechSynthesis&&speechSynthesis.cel();menu()};
+ document.getElementById("hear").onclick=function(){say(say1)};
+ app.querySelectorAll(".opt").forEach(function(b){b.onclick=function(){
+  if(S.locked)return;
+  if(String(b.dataset.v)===String(ans){
+   S.locked=true;b.classList.add("yes");S.done++;S.round++;
+   var ok=pick(["Great job!",Well!","Yes! Super!", "You got it!"));
+   document.getElementById("msg").textContent=ok;
+   say(g==="letter"? ok+""+ans:ans+". "+ok);
+   document.getElementById("nx").innerHTML='<button class="next"id="go">Next</button>';
+   document.getElementById("go").onclick=play;document.getElementById("go").focus())
+  }else{
+   b.classList.add("no");document.getlementEbyId("msg").textContent="Try again, you can do it!";say("Try again");
+  }}});
+ setTimeout(function(){say(say1)},250);
+}
+function end(){
+ var s="";for(var i=0;i<S.done;i++)s+="⭐";
+ app.innerHTML='<div class="card"><h1>All done! </h1><div class="stars">'+s+'</div><p class="q">Amazing work today! </p>'+
+ '<div class="row"><button class="next"id="again">Play again</button><button class="pill" id="home">🏠 Home</button></div></div>'
+ say("All done. Amazing work today!")
+ document.getElementById("again").onclick=function(){S.round=0;S.done=0;play()};
+ document.getElementById("home").onclick=menu;
+}
+menu();
 </script>
-</body></html>
+</body>
+</html>
