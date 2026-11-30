@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="author" content="Ian Dayondon &amp; John Estigoy">
 <title>Year 1 Play and Learn</title>
 <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -30,12 +31,16 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:5px solid 
 .pic:empty{display:none}
 .pic.big{font-size:6.5rem}
 .pic.txt{font-size:4.6rem;font-weight:800;letter-spacing:.08em}
+.pic.story{font-size:1.45rem;font-weight:600;line-height:1.6;min-height:0;flex-direction:column;gap:6px;text-align:center}
 .sum{font-size:2.6rem;font-weight:800;margin:6px 0;width:100%}
+.coin{display:inline-flex;width:66px;height:66px;border-radius:50%;background:var(--sun);color:#1d3b4f;border:5px solid #d99a00;align-items:center;justify-content:center;font-weight:800;font-size:1.6rem;margin:4px}
 .grp{display:flex;flex-wrap:wrap;justify-content:center;max-width:46%}
 .vs{font-size:3rem;color:var(--soft)}
 .opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:12px}
-.opt{border:4px solid var(--soft);background:var(--card);color:var(--ink);border-radius:22px;font:800 2.4rem Lexend,Verdana,sans-serif;min-height:96px;cursor:pointer;padding:0 4px}
+.opts.col{grid-template-columns:1fr}
+.opt{border:4px solid var(--soft);background:var(--card);color:var(--ink);border-radius:22px;font:800 2.4rem Lexend,Verdana,sans-serif;min-height:96px;cursor:pointer;padding:0 6px;overflow-wrap:anywhere}
 .opt.word{font-size:1.8rem}.opt.emoji{font-size:3.6rem}
+.opts.col .opt.word{font-size:1.3rem;min-height:72px}
 .opt:hover{border-color:var(--blue)}
 .opt.no{opacity:.3;pointer-events:none}
 .opt.yes{background:var(--ok);border-color:var(--green)}
@@ -46,25 +51,29 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:5px solid 
 .set{font-size:1rem;margin-top:22px;text-align:center;line-height:2.3}
 .set label{margin:0 8px;white-space:nowrap}
 .set select{font:inherit;padding:6px;border-radius:10px}
+.cr{text-align:center;font-size:.85rem;opacity:.75;padding:8px 16px 24px}
 @media (prefers-reduced-motion:no-preference){.yes{animation:pop .35s}@keyframes pop{50%{transform:scale(1.08)}}}
-@media (max-width:420px){.pic{font-size:2.4rem}.pic.big{font-size:5rem}.pic.txt{font-size:3.4rem}.opt{font-size:2rem}.opt.word{font-size:1.15rem}.opt.emoji{font-size:3rem}}
+@media (max-width:420px){.pic{font-size:2.4rem}.pic.big{font-size:5rem}.pic.txt{font-size:3.4rem}.opt{font-size:2rem}.opt.word{font-size:1.1rem}.opt.emoji{font-size:3rem}.pic.story{font-size:1.2rem}}
 </style>
 </head>
 <body>
 <main id="app"></main>
+<footer class="cr">© Ian Dayondon &amp; John Estigoy</footer>
 <script>
+/* © Ian Dayondon & John Estigoy */
 var W=[["cat","🐱"],["dog","🐶"],["sun","☀️"],["bus","🚌"],["pig","🐷"],["hat","🎩"],["bed","🛏️"],["fox","🦊"],["hen","🐔"],["bug","🐛"]];
 var L=W.concat([["fish","🐟"],["apple","🍎"],["ball","⚽"],["egg","🥚"],["goat","🐐"],["moon","🌙"],["juice","🧃"],["key","🔑"],["kite","🪁"],["lion","🦁"]]);
 var T=["⭐","🍎","🐟","🎈","🐥","🌸"];
 var NW=["","one","two","three","four","five","six","seven","eight","nine","ten"];
-var SH=[["circle","🔴"],["square","🟦"],["triangle","🔺"],["star","⭐"],["heart","❤️"],["diamond","🔶"]];
+var SV={rectangle:'<svg viewBox="0 0 120 80" width="120" height="80"><rect x="4" y="10" width="112" height="60" rx="4" fill="#e4572e"/></svg>',oval:'<svg viewBox="0 0 120 80" width="120" height="80"><ellipse cx="60" cy="40" rx="54" ry="32" fill="#7a5ca8"/></svg>',hexagon:'<svg viewBox="0 0 100 90" width="110" height="100"><polygon points="25,5 75,5 98,45 75,85 25,85 2,45" fill="#3f9c78"/></svg>'};
+var SH=[["circle","🔴"],["square","🟦"],["triangle","🔺"],["star","⭐"],["heart","❤️"],["diamond","🔶"],["rectangle",SV.rectangle],["oval",SV.oval],["hexagon",SV.hexagon]];
 var SW=["the","and","is","it","in","on","we","he","me","go","no","my","to","at","I","a","said","you"];
 var RP=[["cat","hat"],["dog","log"],["sun","run"],["pig","wig"],["bed","red"],["bug","rug"],["hen","pen"],["fox","box"],["bee","tree"],["star","car"]];
 var AB="abcdefghijklmnopqrstuvwxyz".split("");
-var M=["count","add","sub","bigger","more","next","numword","shape"],E=["letter","word","missing","sight","rhyme","case","sound"];
-var N={count:["🔢","Count it"],add:["➕","Add it"],sub:["➖","Take away"],bigger:["⚖️","Bigger number"],more:["👀","Which has more?"],next:["🚶","What comes next?"],numword:["🔟","Number words"],shape:["🔷","Shapes"],
-letter:["🔤","First letter"],word:["📖","Match the word"],missing:["🧩","Missing letter"],sight:["👁️","Sight words"],rhyme:["🎵","Rhymes"],case:["Aa","Big and small"],sound:["🔊","Which sound?"],mixM:["🎲","Maths mix"],mixE:["🎲","English mix"]};
-var S={sound:true,max:10,total:5,game:"",round:0,done:0,locked:false};
+var M=["count","add","sub","bigger","more","next","numword","shape","wp","clock","coins"],E=["letter","word","missing","sight","rhyme","case","sound","story","story2","days","months","opposites","colours"];
+var N={count:["🔢","Count it"],add:["➕","Add it"],sub:["➖","Take away"],bigger:["⚖️","Bigger number"],more:["👀","Which has more?"],next:["🚶","What comes next?"],numword:["🔟","Number words"],shape:["🔷","Shapes"],wp:["📝","Word problems"],
+letter:["🔤","First letter"],word:["📖","Match the word"],missing:["🧩","Missing letter"],sight:["👁️","Sight words"],rhyme:["🎵","Rhymes"],case:["Aa","Big and small"],sound:["🔊","Which sound?"],story:["📚","Short stories"],story2:["📖","Longer stories"],clock:["⏰","Clock time"],coins:["🪙","Coins"],days:["📅","Days of the week"],months:["🗓️","Months"],opposites:["↔️","Opposites"],colours:["🎨","Colours"],mixM:["🎲","Maths mix"],mixE:["🎲","English mix"]};
+var S={sound:true,max:10,total:5,game:"",round:0,done:0,locked:false,used:{}};
 var app=document.getElementById("app");
 function R(n){return Math.floor(Math.random()*n)}
 function pick(a){return a[R(a.length)]}
@@ -74,18 +83,59 @@ function np(m){var p=[];for(var i=1;i<=m;i++)p.push(i);return p}
 function opts(ans,pool){var o=[ans];while(o.length<3){var c=pick(pool);if(o.indexOf(c)<0)o.push(c)}return shuf(o)}
 function say(t){if(!S.sound||!window.speechSynthesis)return;try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang="en-GB";u.rate=.8;speechSynthesis.speak(u)}catch(e){}}
 function stopSpeech(){try{window.speechSynthesis&&speechSynthesis.cancel()}catch(e){}}
+var ST=[
+["🐱","Tom has a cat. The cat is black. The cat sleeps on the bed.",[["Who has a cat?","Tom",["Tom","Mia","Sam"]],["What colour is the cat?","black",["black","white","red"]]]],
+["🐶","Mia has a dog. The dog is big. The dog likes to run in the park.",[["Who has a dog?","Mia",["Mia","Ben","Ana"]],["Where does the dog run?","In the park",["In the park","In the bus","In the bed"]]]],
+["🌧️","It is rainy. Sam has a red umbrella. Sam jumps in the puddle.",[["What colour is the umbrella?","red",["red","blue","green"]],["What does Sam do?","Jumps in the puddle",["Jumps in the puddle","Eats a cake","Rides a bus"]]]],
+["🍎","Ana has three apples. She gives one to Leo. Now Ana has two apples.",[["Who gets an apple?","Leo",["Leo","Sam","Mia"]],["How many apples does Ana have now?","2",["1","2","3"]]]],
+["🐸","A frog is on a log. The frog sees a fly. The frog jumps!",[["Where is the frog?","On a log",["On a log","In a bed","In a bus"]],["What does the frog see?","A fly",["A fly","A cat","A hat"]]]],
+["🎂","It is Ben’s birthday. Ben has a big cake. His friends sing to him.",[["What does Ben have?","A big cake",["A big cake","A big dog","A red hat"]],["Who sings to Ben?","His friends",["His friends","A frog","A bus"]]]],
+["☀️","It is a sunny day. Lia goes to the beach. She makes a sand castle.",[["Where does Lia go?","The beach",["The beach","The shop","The bus"]],["What does Lia make?","A sand castle",["A sand castle","A cake","A hat"]]]],
+["🐥","A hen has four chicks. The chicks are yellow. They say peep, peep!",[["How many chicks?","4",["3","4","5"]],["What colour are the chicks?","yellow",["yellow","pink","black"]]]],
+["🐟","Leo has a fish. The fish is orange. The fish swims in a bowl.",[["Who has a fish?","Leo",["Leo","Ana","Tom"]],["Where does the fish swim?","In a bowl",["In a bowl","In a bed","In a bus"]]]],
+["🚌","Mia rides the bus to school. The bus is yellow. Mia sees her friend.",[["How does Mia go to school?","By bus",["By bus","By boat","By car"]],["What colour is the bus?","yellow",["yellow","red","blue"]]]]
+];
+var DY=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'],MO=['January','February','March','April','May','June','July','August','September','October','November','December'],
+OP=[['hot','cold','🔥'],['big','small','🐘'],['up','down','⬆️'],['happy','sad','😀'],['fast','slow','🐇'],['day','night','☀️'],['open','closed','🚪'],['full','empty','🥛'],['wet','dry','💧'],['tall','short','🦒'],['on','off','💡'],['old','new','👴']],
+CO=[['red','🔴'],['orange','🟠'],['yellow','🟡'],['green','🟢'],['blue','🔵'],['purple','🟣'],['brown','🟤'],['black','⚫'],['white','⚪'],['pink','💗']];
+function clk(h,half){var ha=(h%12+(half?.5:0))*30,ma=half?180:0;function p(a,l){var r=a*Math.PI/180;return(50+l*Math.sin(r)).toFixed(1)+'" y2="'+(50-l*Math.cos(r)).toFixed(1)}
+ return '<svg viewBox="0 0 100 100" width="180" height="180" style="color:var(--ink)"><circle cx="50" cy="50" r="46" fill="var(--card)" stroke="currentColor" stroke-width="4"/>'+[['12',50,20],['3',81,54],['6',50,89],['9',19,54]].map(function(n){return '<text x="'+n[1]+'" y="'+n[2]+'" font-size="12" font-weight="700" text-anchor="middle" fill="currentColor">'+n[0]+'</text>'}).join('')+'<line x1="50" y1="50" x2="'+p(ha,22)+'" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><line x1="50" y1="50" x2="'+p(ma,34)+'" stroke="var(--blue)" stroke-width="3.5" stroke-linecap="round"/><circle cx="50" cy="50" r="3" fill="currentColor"/></svg>'}
+var STL=[
+['🏖️','Ben and his dad go to the beach. The sun is hot. Ben builds a big sand castle. Dad finds a red shell. They eat ice cream. Then they go home.',[['Who goes to the beach with Ben?','His dad',['His dad','His mum','His dog']],['What does Ben build?','A sand castle',['A sand castle','A boat','A kite']],['What does Dad find?','A red shell',['A red shell','A blue ball','A big fish']],['What do they eat?','Ice cream',['Ice cream','Rice','Cake']]]],
+['🐰','Min is a small rabbit. Min lives in a hole under a big tree. One morning, Min is hungry. She hops to the garden. She eats a carrot. Then she hops back home.',[['What is Min?','A rabbit',['A rabbit','A cat','A bird']],['Where does Min live?','Under a big tree',['Under a big tree','In a house','On a bus']],['What does Min eat?','A carrot',['A carrot','A cake','An apple']],['How does Min go to the garden?','She hops',['She hops','She swims','She flies']]]],
+['🏫','Ana goes to school. She sits next to Sam. The teacher reads a story about a lion. After the story, Ana draws a big lion.',[['Who sits next to Ana?','Sam',['Sam','Leo','Mia']],['What is the story about?','A lion',['A lion','A frog','A hen']],['What does Ana do after the story?','She draws',['She draws','She sleeps','She runs']]]],
+['🌙','It is night. Leo cannot sleep. Mum reads him a book. The book is about a little bear. Soon Leo is asleep.',[['Who reads to Leo?','Mum',['Mum','Dad','Ana']],['What is the book about?','A little bear',['A little bear','A big dog','A red car']],['What happens at the end?','Leo falls asleep',['Leo falls asleep','Leo runs away','Leo eats cake']]]],
+['🍎','Sam and Mia see an apple tree. The apples are red. Sam climbs up. He picks three apples. He gives one to Mia. Sam eats two apples.',[['What colour are the apples?','red',['red','green','blue']],['How many apples does Sam pick?','3',['2','3','4']],['Who gets one apple?','Mia',['Mia','Ben','Dad']]]]
+];
 var G={
 count:function(){var m=S.max,n=1+R(m);return{q:"How many can you count?",pic:rep(pick(T),n),ans:n,os:opts(n,np(m))}},
-add:function(){var m=S.max,a=1+R(m>5?6:3),b=1+R(m>5?Math.min(5,10-a):Math.min(2,5-a)),t=pick(T);
+add:function(){var m=S.max,a=1+R(m>5?6:m>3?3:2),b=m>3?1+R(m>5?Math.min(5,10-a):Math.min(2,5-a)):1+R(3-a),t=pick(T);
  return{q:a+" plus "+b+" is...?",say:a+" plus "+b+". How many altogether?",pic:rep(t,a)+' <b>+</b> '+rep(t,b)+'<div class="sum">'+a+' + '+b+' = ?</div>',ans:a+b,os:opts(a+b,np(m))}},
-sub:function(){var m=S.max,top=m>5?3+R(8):3+R(3),b=1+R(top-1);
- return{q:top+" take away "+b+" is...?",say:top+" take away "+b+". How many are left?",pic:rep(pick(T),top)+'<div class="sum">'+top+' − '+b+' = ?</div>',ans:top-b,os:opts(top-b,np(top))}},
+sub:function(){var m=S.max,top=m>5?3+R(8):m>3?3+R(3):2+R(2),b=1+R(top-1);
+ return{q:top+" take away "+b+" is...?",say:top+" take away "+b+". How many are left?",pic:rep(pick(T),top)+'<div class="sum">'+top+' − '+b+' = ?</div>',ans:top-b,os:opts(top-b,np(Math.max(top,3)))}},
 bigger:function(){var m=S.max,a=1+R(m),b;do{b=1+R(m)}while(b==a);return{q:"Which number is bigger?",pic:"",ans:Math.max(a,b),os:shuf([a,b])}},
 more:function(){var m=S.max,a=1+R(m),b;do{b=1+R(m)}while(b==a);var t=pick(T);
  return{q:"Which side has more?",pic:'<div class="grp">'+rep(t,a)+'</div><span class="vs">|</span><div class="grp">'+rep(t,b)+'</div>',ans:a>b?"Left":"Right",os:["Left","Right"],kind:"word"}},
-next:function(){var m=S.max,s=1+R(m-3);return{q:"What number comes next?",pic:s+", "+(s+1)+", "+(s+2)+", ?",cls:"txt",ans:s+3,os:opts(s+3,np(m))}},
+next:function(){var m=S.max;if(m<4)return{q:"What number comes next?",pic:"1, 2, ?",cls:"txt",ans:3,os:opts(3,np(3))};var s=1+R(m-3);return{q:"What number comes next?",pic:s+", "+(s+1)+", "+(s+2)+", ?",cls:"txt",ans:s+3,os:opts(s+3,np(m))}},
 numword:function(){var n=1+R(S.max);return{q:"Which number is this word?",say:"Which number is "+NW[n]+"?",pic:NW[n],cls:"txt",ans:n,os:opts(n,np(S.max))}},
 shape:function(){var s=pick(SH);return{q:"What shape is this?",pic:s[1],cls:"big",ans:s[0],os:opts(s[0],SH.map(function(x){return x[0]})),kind:"word"}},
+wp:function(){var m=S.max,nm=pick(["Ana","Ben","Mia","Sam","Lia","Leo"]),it=pick([["apple","apples","🍎"],["ball","balls","⚽"],["star","stars","⭐"],["cookie","cookies","🍪"],["balloon","balloons","🎈"],["bird","birds","🐦"]]),add=Math.random()<.5,a,b;
+ if(add){if(m<4){a=1+R(2);b=1+R(3-a)}else{a=1+R(m>5?6:3);b=1+R(m>5?Math.min(5,10-a):Math.min(2,5-a))}}else{a=m<4?3:3+R(m>5?8:3);b=1+R(a-1)}
+ var nn=function(n){return n+" "+(n==1?it[0]:it[1])},ans=add?a+b:a-b,
+ s=[nm+" has "+nn(a)+".",nm+(add?" gets "+b+" more.":" gives away "+b+"."),add?"How many "+it[1]+" now?":"How many are left?"];
+ return{q:"Read and solve",say:s.join(" "),pic:'<div style="font-size:2.4rem">'+rep(it[2],a)+(add?' + '+rep(it[2],b):'')+'</div>'+s.map(function(x){return '<div>'+x+'</div>'}).join(""),cls:"story",ans:ans,os:opts(ans,np(m))}},
+story:function(){var s=pick(ST),q=pick(s[2]);return{q:q[0],say:s[1]+" "+q[0],pic:'<div style="font-size:3rem">'+s[0]+'</div><div>'+s[1]+'</div>',cls:"story",ans:q[1],os:shuf(q[2]),kind:"word"}},
+clock:function(){var m=S.max>5?12:6,h=1+R(m),half=Math.random()<.5,ans=half?'half past '+h:h+' o’clock',pool=[];for(var i=1;i<=m;i++){pool.push(i+' o’clock');pool.push('half past '+i)}
+ return{q:'What time is it?',pic:clk(h,half),ans:ans,os:opts(ans,pool),kind:'word'}},
+coins:function(){var m=S.max,v=m>5?[1,2,5]:[1,2],c,s;do{c=[];s=0;for(var i=0,n=2+R(3);i<n;i++){var x=pick(v);c.push(x);s+=x}}while(s<2||s>m);
+ return{q:'How much money in all?',pic:c.map(function(x){return '<span class="coin">'+x+'</span>'}).join(''),ans:s,os:opts(s,np(m))}},
+days:function(){var i=R(7),af=Math.random()<.5,a=DY[(i+(af?1:6))%7];return{q:af?'What day comes after '+DY[i]+'?':'What day comes before '+DY[i]+'?',pic:'📅',cls:'big',ans:a,os:opts(a,DY),kind:'word'}},
+months:function(){var i=R(12),af=Math.random()<.5,a=MO[(i+(af?1:11))%12];return{q:af?'What month comes after '+MO[i]+'?':'What month comes before '+MO[i]+'?',pic:'🗓️',cls:'big',ans:a,os:opts(a,MO),kind:'word'}},
+opposites:function(){var p=pick(OP),pool=[];OP.forEach(function(x){pool.push(x[0],x[1])});pool=pool.filter(function(w){return w!==p[0]&&w!==p[1]});
+ return{q:'What is the opposite of "'+p[0]+'"?',say:'What is the opposite of '+p[0]+'?',pic:p[2]+'<div style="width:100%;font-size:2.6rem;font-weight:800">'+p[0]+'</div>',cls:'big',ans:p[1],os:opts(p[1],pool),kind:'word'}},
+colours:function(){var c=pick(CO);if(Math.random()<.5)return{q:'What colour is this?',pic:c[1],cls:'big',ans:c[0],os:opts(c[0],CO.map(function(x){return x[0]})),kind:'word'};
+ return{q:'Find the colour "'+c[0]+'"',say:'Find the colour '+c[0],pic:c[0],cls:'txt',ans:c[1],os:opts(c[1],CO.map(function(x){return x[1]})),kind:'emoji'}},
+story2:function(){var s=pick(STL),q=pick(s[2]);return{q:q[0],say:s[1]+' '+q[0],pic:'<div style="font-size:3rem">'+s[0]+'</div><div>'+s[1]+'</div>',cls:'story',ans:q[1],os:shuf(q[2]),kind:'word'}},
 letter:function(){var w=pick(L);return{q:"What letter does it start with?",pic:w[1],cls:"big",ans:w[0][0],os:opts(w[0][0],AB)}},
 word:function(){var w=pick(W);return{q:"Which word matches the picture?",pic:w[1],cls:"big",ans:w[0],os:opts(w[0],W.map(function(x){return x[0]})),kind:"word"}},
 missing:function(){var w=pick(W),i=R(3),s=w[0].split("").map(function(c,j){return j==i?"_":c}).join(" ");
@@ -100,15 +150,15 @@ sound:function(){var w=pick(L),c=w[0][0],o=L.filter(function(x){return x[0][0]!=
 };
 function menu(){
  function tiles(a,c){return a.map(function(g){return '<button class="'+c+'" data-g="'+g+'"><span>'+N[g][0]+'</span>'+N[g][1]+'</button>'}).join("")}
- app.innerHTML='<h1>Play and Learn</h1><p class="sub">© Ian Dayondon & John Estigoy</p><h2>Maths</h2><div class="tiles">'+tiles(M,"M")+tiles(["mixM"],"mix")+
+ app.innerHTML='<h1>Play and Learn</h1><p class="sub">Pick a game</p><h2>Maths</h2><div class="tiles">'+tiles(M,"M")+tiles(["mixM"],"mix")+
  '</div><h2>English</h2><div class="tiles">'+tiles(E,"E")+tiles(["mixE"],"mix")+'</div>'+
- '<div class="set"><label>Numbers up to <select id="mx"><option value="5">5</option><option value="10">10</option></select></label>'+
+ '<div class="set"><label>Numbers up to <select id="mx"><option value="3">3</option><option value="5">5</option><option value="10">10</option></select></label>'+
  '<label>Rounds <select id="tt"><option value="3">3</option><option value="5">5</option><option value="8">8</option><option value="10">10</option></select></label>'+
  '<label><input type="checkbox" id="sn"> Read aloud</label></div>';
  var mx=document.getElementById("mx"),tt=document.getElementById("tt"),sn=document.getElementById("sn");
  mx.value=S.max;tt.value=S.total;sn.checked=S.sound;
  mx.onchange=function(){S.max=+mx.value};tt.onchange=function(){S.total=+tt.value};sn.onchange=function(){S.sound=sn.checked};
- app.querySelectorAll(".tiles button").forEach(function(b){b.onclick=function(){S.game=b.dataset.g;S.round=0;S.done=0;play()}});
+ app.querySelectorAll(".tiles button").forEach(function(b){b.onclick=function(){S.game=b.dataset.g;S.round=0;S.done=0;S.used={};play()}});
 }
 function bar(){
  var d="";for(var i=0;i<S.total;i++)d+=i<S.done?"⭐":"▫️";
@@ -118,8 +168,10 @@ function play(){
  if(S.round>=S.total)return end();
  S.locked=false;
  var gg=S.game==="mixM"?pick(M):S.game==="mixE"?pick(E):S.game;
- var g=G[gg](),sy=g.say||g.q,kind=g.kind||"";
- app.innerHTML=bar()+'<div class="card"><p class="q">'+g.q+'</p><div class="pic '+(g.cls||"")+'">'+g.pic+'</div><div class="opts">'+
+ var g,k,tries=0;do{g=G[gg]();k=gg+g.q+g.ans+g.pic;tries++}while(S.used[k]&&tries<30);
+ S.used[k]=1;
+ var sy=g.say||g.q,kind=g.kind||"",col=(kind==="word"&&g.cls==="story")?" col":"";
+ app.innerHTML=bar()+'<div class="card"><p class="q">'+g.q+'</p><div class="pic '+(g.cls||"")+'">'+g.pic+'</div><div class="opts'+col+'">'+
   g.os.map(function(o){return '<button class="opt '+kind+'" data-v="'+o+'">'+o+'</button>'}).join("")+
   '</div><div class="msg" id="msg" aria-live="polite"></div><div id="nx"></div></div>';
  document.getElementById("home").onclick=function(){stopSpeech();menu()};
@@ -139,7 +191,7 @@ function end(){
  app.innerHTML='<div class="card"><h1>All done!</h1><div class="stars">'+rep("⭐",S.done)+'</div><p class="q">Amazing work today!</p>'+
  '<div class="row"><button class="next" id="again">Play again</button><button class="pill" id="home">🏠 Home</button></div></div>';
  say("All done. Amazing work today!");
- document.getElementById("again").onclick=function(){S.round=0;S.done=0;play()};
+ document.getElementById("again").onclick=function(){S.round=0;S.done=0;S.used={};play()};
  document.getElementById("home").onclick=function(){stopSpeech();menu()};
 }
 menu();
