@@ -52,7 +52,57 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:5px solid 
 .set label{margin:0 8px;white-space:nowrap}
 .set select{font:inherit;padding:6px;border-radius:10px}
 .cr{text-align:center;font-size:.85rem;opacity:.75;padding:8px 16px 24px}
-@media (prefers-reduced-motion:no-preference){.yes{animation:pop .35s}@keyframes pop{50%{transform:scale(1.08)}}}
+.it{display:inline-block;cursor:pointer;position:relative;user-select:none;-webkit-tap-highlight-color:transparent}
+.coin.it{display:inline-flex}
+.it.counted{filter:drop-shadow(0 0 6px var(--sun))}
+.it[data-n]::after{content:attr(data-n);position:absolute;right:-6px;top:-8px;min-width:1.5rem;height:1.5rem;padding:0 4px;border-radius:999px;background:var(--blue);color:#fff;font:800 .9rem/1.5rem Lexend,Verdana,sans-serif;text-align:center}
+.blank{display:inline-block;min-width:.7em;border-bottom:.08em solid var(--blue);color:var(--blue)}
+.hero,.newstar,.stars span.s{display:inline-block}
+.conf{position:fixed;left:0;top:0;z-index:50;pointer-events:none;font-size:1.6rem}
+.tiles button:active,.opt:active,.next:active,.pill:active{transform:scale(.95)}
+@media (prefers-reduced-motion:no-preference){
+.card{animation:cardin .45s cubic-bezier(.2,1.4,.4,1)}
+@keyframes cardin{from{opacity:0;transform:translateY(24px) scale(.94)}}
+.it{animation:drop .5s cubic-bezier(.2,1.6,.4,1) backwards;animation-delay:calc(var(--i,0)*70ms);transition:transform .15s}
+@keyframes drop{from{opacity:0;transform:translateY(-40px) scale(.3)}}
+.it:hover{transform:scale(1.2) rotate(-6deg)}
+.it.counted{animation:tapb .35s}
+@keyframes tapb{50%{transform:scale(1.5) rotate(10deg)}}
+.party .it{animation:jump .6s ease-in-out 2;animation-delay:calc(var(--i,0)*60ms)}
+@keyframes jump{40%{transform:translateY(-22px) scale(1.2)}}
+@keyframes zoomin{from{opacity:0;transform:scale(.3) rotate(-20deg)}}
+@keyframes float{50%{transform:translateY(-8px) rotate(-2deg)}}
+.pic.big{animation:zoomin .5s cubic-bezier(.2,1.6,.4,1) backwards,float 3s ease-in-out .5s infinite}
+.pic.txt{animation:zoomin .5s cubic-bezier(.2,1.6,.4,1) backwards}
+@keyframes tada{20%{transform:scale(.9) rotate(-4deg)}40%,60%,80%{transform:scale(1.2) rotate(4deg)}50%,70%{transform:scale(1.2) rotate(-4deg)}to{transform:scale(1)}}
+.pic.big.party,.pic.txt.party,.tada{animation:tada .8s}
+.pic.story>div{animation:fadeup .5s backwards}
+.pic.story>div:nth-child(2){animation-delay:.1s}.pic.story>div:nth-child(3){animation-delay:.2s}.pic.story>div:nth-child(4){animation-delay:.3s}
+@keyframes fadeup{from{opacity:0;transform:translateY(14px)}}
+.opt{animation:optin .4s cubic-bezier(.2,1.5,.4,1) backwards}
+.opt:nth-child(2){animation-delay:.08s}.opt:nth-child(3){animation-delay:.16s}
+@keyframes optin{from{opacity:0;transform:scale(.4) rotate(-8deg)}}
+.opt.no{animation:shake .4s}
+@keyframes shake{20%{transform:translateX(-10px)}40%{transform:translateX(10px)}60%{transform:translateX(-6px)}80%{transform:translateX(6px)}}
+.yes{animation:pop .5s}
+@keyframes pop{40%{transform:scale(1.18) rotate(-3deg)}70%{transform:scale(.95)}}
+.msg.in{animation:msgin .5s cubic-bezier(.2,1.6,.4,1)}
+@keyframes msgin{from{opacity:0;transform:scale(.4)}}
+.next{animation:pulse 1.2s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.07)}}
+.blank{animation:blink 1s ease-in-out infinite}
+@keyframes blink{50%{opacity:.3}}
+.blank.fill{animation:pop .5s;border-bottom-color:transparent;color:var(--green)}
+.tiles button{animation:tilein .45s cubic-bezier(.2,1.5,.4,1) backwards;animation-delay:calc(var(--i,0)*35ms);transition:transform .15s}
+@keyframes tilein{from{opacity:0;transform:scale(.5) translateY(20px)}}
+.tiles button:hover{transform:translateY(-4px) rotate(-2deg) scale(1.05)}
+.hero{animation:float 2.5s ease-in-out infinite}
+.newstar{animation:starpop .7s cubic-bezier(.2,1.6,.4,1)}
+.stars span.s{animation:starpop .6s backwards;animation-delay:calc(var(--i,0)*120ms + .3s)}
+@keyframes starpop{from{transform:scale(0) rotate(-180deg)}}
+.hand{transform-box:view-box;transform-origin:50px 50px;animation:sweep 1s cubic-bezier(.3,1.3,.5,1) backwards}
+@keyframes sweep{from{transform:rotate(-270deg)}}
+}
 @media (max-width:420px){.pic{font-size:2.4rem}.pic.big{font-size:5rem}.pic.txt{font-size:3.4rem}.opt{font-size:2rem}.opt.word{font-size:1.1rem}.opt.emoji{font-size:3rem}.pic.story{font-size:1.2rem}}
 </style>
 </head>
@@ -79,6 +129,19 @@ function R(n){return Math.floor(Math.random()*n)}
 function pick(a){return a[R(a.length)]}
 function shuf(a){return a.slice().sort(function(){return Math.random()-.5})}
 function rep(t,n){return Array(n+1).join(t)}
+function em(t,n){var s="";for(var i=0;i<n;i++)s+='<span class="it" style="--i:'+i+'">'+t+'</span>';return s}
+function confetti(src,n){
+ if(!src||!src.getBoundingClientRect||(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches))return;
+ var r=src.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,P=["🎉","⭐","✨","🎈","💫","🌟"];
+ for(var i=0;i<(n||18);i++){
+  var e=document.createElement("span");e.className="conf";e.textContent=pick(P);
+  if(!e.animate)return;
+  document.body.appendChild(e);
+  var a=Math.random()*Math.PI*2,d=80+R(140),cx=x+Math.cos(a)*d,cy=y+Math.sin(a)*d;
+  var an=e.animate([{transform:"translate("+x+"px,"+y+"px) scale(.4)",opacity:1},{transform:"translate("+cx+"px,"+(cy-60)+"px) scale(1.3) rotate("+R(360)+"deg)",opacity:1,offset:.6},{transform:"translate("+cx+"px,"+(cy+120)+"px) scale(.8)",opacity:0}],{duration:900+R(500),easing:"ease-out"});
+  an.onfinish=(function(el){return function(){el.remove()}})(e);
+ }
+}
 function np(m){var p=[];for(var i=1;i<=m;i++)p.push(i);return p}
 function opts(ans,pool){var o=[ans];while(o.length<3){var c=pick(pool);if(o.indexOf(c)<0)o.push(c)}return shuf(o)}
 function say(t){if(!S.sound||!window.speechSynthesis)return;try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang="en-GB";u.rate=.8;speechSynthesis.speak(u)}catch(e){}}
@@ -99,7 +162,7 @@ var DY=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'],
 OP=[['hot','cold','🔥'],['big','small','🐘'],['up','down','⬆️'],['happy','sad','😀'],['fast','slow','🐇'],['day','night','☀️'],['open','closed','🚪'],['full','empty','🥛'],['wet','dry','💧'],['tall','short','🦒'],['on','off','💡'],['old','new','👴']],
 CO=[['red','🔴'],['orange','🟠'],['yellow','🟡'],['green','🟢'],['blue','🔵'],['purple','🟣'],['brown','🟤'],['black','⚫'],['white','⚪'],['pink','💗']];
 function clk(h,half){var ha=(h%12+(half?.5:0))*30,ma=half?180:0;function p(a,l){var r=a*Math.PI/180;return(50+l*Math.sin(r)).toFixed(1)+'" y2="'+(50-l*Math.cos(r)).toFixed(1)}
- return '<svg viewBox="0 0 100 100" width="180" height="180" style="color:var(--ink)"><circle cx="50" cy="50" r="46" fill="var(--card)" stroke="currentColor" stroke-width="4"/>'+[['12',50,20],['3',81,54],['6',50,89],['9',19,54]].map(function(n){return '<text x="'+n[1]+'" y="'+n[2]+'" font-size="12" font-weight="700" text-anchor="middle" fill="currentColor">'+n[0]+'</text>'}).join('')+'<line x1="50" y1="50" x2="'+p(ha,22)+'" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><line x1="50" y1="50" x2="'+p(ma,34)+'" stroke="var(--blue)" stroke-width="3.5" stroke-linecap="round"/><circle cx="50" cy="50" r="3" fill="currentColor"/></svg>'}
+ return '<svg viewBox="0 0 100 100" width="180" height="180" style="color:var(--ink)"><circle cx="50" cy="50" r="46" fill="var(--card)" stroke="currentColor" stroke-width="4"/>'+[['12',50,20],['3',81,54],['6',50,89],['9',19,54]].map(function(n){return '<text x="'+n[1]+'" y="'+n[2]+'" font-size="12" font-weight="700" text-anchor="middle" fill="currentColor">'+n[0]+'</text>'}).join('')+'<line class="hand" x1="50" y1="50" x2="'+p(ha,22)+'" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><line class="hand" x1="50" y1="50" x2="'+p(ma,34)+'" stroke="var(--blue)" stroke-width="3.5" stroke-linecap="round"/><circle cx="50" cy="50" r="3" fill="currentColor"/></svg>'}
 var STL=[
 ['🏖️','Ben and his dad go to the beach. The sun is hot. Ben builds a big sand castle. Dad finds a red shell. They eat ice cream. Then they go home.',[['Who goes to the beach with Ben?','His dad',['His dad','His mum','His dog']],['What does Ben build?','A sand castle',['A sand castle','A boat','A kite']],['What does Dad find?','A red shell',['A red shell','A blue ball','A big fish']],['What do they eat?','Ice cream',['Ice cream','Rice','Cake']]]],
 ['🐰','Min is a small rabbit. Min lives in a hole under a big tree. One morning, Min is hungry. She hops to the garden. She eats a carrot. Then she hops back home.',[['What is Min?','A rabbit',['A rabbit','A cat','A bird']],['Where does Min live?','Under a big tree',['Under a big tree','In a house','On a bus']],['What does Min eat?','A carrot',['A carrot','A cake','An apple']],['How does Min go to the garden?','She hops',['She hops','She swims','She flies']]]],
@@ -108,27 +171,27 @@ var STL=[
 ['🍎','Sam and Mia see an apple tree. The apples are red. Sam climbs up. He picks three apples. He gives one to Mia. Sam eats two apples.',[['What colour are the apples?','red',['red','green','blue']],['How many apples does Sam pick?','3',['2','3','4']],['Who gets one apple?','Mia',['Mia','Ben','Dad']]]]
 ];
 var G={
-count:function(){var m=S.max,n=1+R(m);return{q:"How many can you count?",pic:rep(pick(T),n),ans:n,os:opts(n,np(m))}},
+count:function(){var m=S.max,n=1+R(m);return{q:"How many can you count?",pic:em(pick(T),n),ans:n,os:opts(n,np(m))}},
 add:function(){var m=S.max,a=1+R(m>5?6:m>3?3:2),b=m>3?1+R(m>5?Math.min(5,10-a):Math.min(2,5-a)):1+R(3-a),t=pick(T);
- return{q:a+" plus "+b+" is...?",say:a+" plus "+b+". How many altogether?",pic:rep(t,a)+' <b>+</b> '+rep(t,b)+'<div class="sum">'+a+' + '+b+' = ?</div>',ans:a+b,os:opts(a+b,np(m))}},
+ return{q:a+" plus "+b+" is...?",say:a+" plus "+b+". How many altogether?",pic:em(t,a)+' <b>+</b> '+em(t,b)+'<div class="sum">'+a+' + '+b+' = <span class="blank">?</span></div>',ans:a+b,os:opts(a+b,np(m))}},
 sub:function(){var m=S.max,top=m>5?3+R(8):m>3?3+R(3):2+R(2),b=1+R(top-1);
- return{q:top+" take away "+b+" is...?",say:top+" take away "+b+". How many are left?",pic:rep(pick(T),top)+'<div class="sum">'+top+' − '+b+' = ?</div>',ans:top-b,os:opts(top-b,np(Math.max(top,3)))}},
+ return{q:top+" take away "+b+" is...?",say:top+" take away "+b+". How many are left?",pic:em(pick(T),top)+'<div class="sum">'+top+' − '+b+' = <span class="blank">?</span></div>',ans:top-b,os:opts(top-b,np(Math.max(top,3)))}},
 bigger:function(){var m=S.max,a=1+R(m),b;do{b=1+R(m)}while(b==a);return{q:"Which number is bigger?",pic:"",ans:Math.max(a,b),os:shuf([a,b])}},
 more:function(){var m=S.max,a=1+R(m),b;do{b=1+R(m)}while(b==a);var t=pick(T);
- return{q:"Which side has more?",pic:'<div class="grp">'+rep(t,a)+'</div><span class="vs">|</span><div class="grp">'+rep(t,b)+'</div>',ans:a>b?"Left":"Right",os:["Left","Right"],kind:"word"}},
-next:function(){var m=S.max;if(m<4)return{q:"What number comes next?",pic:"1, 2, ?",cls:"txt",ans:3,os:opts(3,np(3))};var s=1+R(m-3);return{q:"What number comes next?",pic:s+", "+(s+1)+", "+(s+2)+", ?",cls:"txt",ans:s+3,os:opts(s+3,np(m))}},
+ return{q:"Which side has more?",pic:'<div class="grp">'+em(t,a)+'</div><span class="vs">|</span><div class="grp">'+em(t,b)+'</div>',ans:a>b?"Left":"Right",os:["Left","Right"],kind:"word"}},
+next:function(){var m=S.max;if(m<4)return{q:"What number comes next?",pic:'1, 2, <span class="blank">?</span>',cls:"txt",ans:3,os:opts(3,np(3))};var s=1+R(m-3);return{q:"What number comes next?",pic:s+", "+(s+1)+", "+(s+2)+", <span class=\"blank\">?</span>",cls:"txt",ans:s+3,os:opts(s+3,np(m))}},
 numword:function(){var n=1+R(S.max);return{q:"Which number is this word?",say:"Which number is "+NW[n]+"?",pic:NW[n],cls:"txt",ans:n,os:opts(n,np(S.max))}},
 shape:function(){var s=pick(SH);return{q:"What shape is this?",pic:s[1],cls:"big",ans:s[0],os:opts(s[0],SH.map(function(x){return x[0]})),kind:"word"}},
 wp:function(){var m=S.max,nm=pick(["Ana","Ben","Mia","Sam","Lia","Leo"]),it=pick([["apple","apples","🍎"],["ball","balls","⚽"],["star","stars","⭐"],["cookie","cookies","🍪"],["balloon","balloons","🎈"],["bird","birds","🐦"]]),add=Math.random()<.5,a,b;
  if(add){if(m<4){a=1+R(2);b=1+R(3-a)}else{a=1+R(m>5?6:3);b=1+R(m>5?Math.min(5,10-a):Math.min(2,5-a))}}else{a=m<4?3:3+R(m>5?8:3);b=1+R(a-1)}
  var nn=function(n){return n+" "+(n==1?it[0]:it[1])},ans=add?a+b:a-b,
  s=[nm+" has "+nn(a)+".",nm+(add?" gets "+b+" more.":" gives away "+b+"."),add?"How many "+it[1]+" now?":"How many are left?"];
- return{q:"Read and solve",say:s.join(" "),pic:'<div style="font-size:2.4rem">'+rep(it[2],a)+(add?' + '+rep(it[2],b):'')+'</div>'+s.map(function(x){return '<div>'+x+'</div>'}).join(""),cls:"story",ans:ans,os:opts(ans,np(m))}},
+ return{q:"Read and solve",say:s.join(" "),pic:'<div style="font-size:2.4rem">'+em(it[2],a)+(add?' + '+em(it[2],b):'')+'</div>'+s.map(function(x){return '<div>'+x+'</div>'}).join(""),cls:"story",ans:ans,os:opts(ans,np(m))}},
 story:function(){var s=pick(ST),q=pick(s[2]);return{q:q[0],say:s[1]+" "+q[0],pic:'<div style="font-size:3rem">'+s[0]+'</div><div>'+s[1]+'</div>',cls:"story",ans:q[1],os:shuf(q[2]),kind:"word"}},
 clock:function(){var m=S.max>5?12:6,h=1+R(m),half=Math.random()<.5,ans=half?'half past '+h:h+' o’clock',pool=[];for(var i=1;i<=m;i++){pool.push(i+' o’clock');pool.push('half past '+i)}
  return{q:'What time is it?',pic:clk(h,half),ans:ans,os:opts(ans,pool),kind:'word'}},
 coins:function(){var m=S.max,v=m>5?[1,2,5]:[1,2],c,s;do{c=[];s=0;for(var i=0,n=2+R(3);i<n;i++){var x=pick(v);c.push(x);s+=x}}while(s<2||s>m);
- return{q:'How much money in all?',pic:c.map(function(x){return '<span class="coin">'+x+'</span>'}).join(''),ans:s,os:opts(s,np(m))}},
+ return{q:'How much money in all?',pic:c.map(function(x,k){return '<span class="coin it" data-val="'+x+'" style="--i:'+k+'">'+x+'</span>'}).join(''),ans:s,os:opts(s,np(m))}},
 days:function(){var i=R(7),af=Math.random()<.5,a=DY[(i+(af?1:6))%7];return{q:af?'What day comes after '+DY[i]+'?':'What day comes before '+DY[i]+'?',pic:'📅',cls:'big',ans:a,os:opts(a,DY),kind:'word'}},
 months:function(){var i=R(12),af=Math.random()<.5,a=MO[(i+(af?1:11))%12];return{q:af?'What month comes after '+MO[i]+'?':'What month comes before '+MO[i]+'?',pic:'🗓️',cls:'big',ans:a,os:opts(a,MO),kind:'word'}},
 opposites:function(){var p=pick(OP),pool=[];OP.forEach(function(x){pool.push(x[0],x[1])});pool=pool.filter(function(w){return w!==p[0]&&w!==p[1]});
@@ -138,7 +201,7 @@ colours:function(){var c=pick(CO);if(Math.random()<.5)return{q:'What colour is t
 story2:function(){var s=pick(STL),q=pick(s[2]);return{q:q[0],say:s[1]+' '+q[0],pic:'<div style="font-size:3rem">'+s[0]+'</div><div>'+s[1]+'</div>',cls:'story',ans:q[1],os:shuf(q[2]),kind:'word'}},
 letter:function(){var w=pick(L);return{q:"What letter does it start with?",pic:w[1],cls:"big",ans:w[0][0],os:opts(w[0][0],AB)}},
 word:function(){var w=pick(W);return{q:"Which word matches the picture?",pic:w[1],cls:"big",ans:w[0],os:opts(w[0],W.map(function(x){return x[0]})),kind:"word"}},
-missing:function(){var w=pick(W),i=R(3),s=w[0].split("").map(function(c,j){return j==i?"_":c}).join(" ");
+missing:function(){var w=pick(W),i=R(3),s=w[0].split("").map(function(c,j){return j==i?'<span class="blank">_</span>':c}).join(" ");
  return{q:"Which letter is missing?",say:w[0]+". Which letter is missing?",pic:w[1]+'<div class="pic txt" style="width:100%;min-height:0;margin:0">'+s+'</div>',ans:w[0][i],os:opts(w[0][i],AB)}},
 sight:function(){var x=pick(SW);return{q:'Find the word "'+x+'"',say:"Find the word "+x,pic:"👂",cls:"big",ans:x,os:opts(x,SW),kind:"word"}},
 rhyme:function(){var p=pick(RP),o=[];RP.forEach(function(q){if(q!==p)o.push(q[R(2)])});
@@ -149,8 +212,8 @@ sound:function(){var w=pick(L),c=w[0][0],o=L.filter(function(x){return x[0][0]!=
  return{q:'Which picture starts with "'+c+'"?',say:"Which picture starts with the letter "+c+"?",pic:c.toUpperCase()+" "+c,cls:"txt",ans:w[1],os:opts(w[1],o),kind:"emoji"}}
 };
 function menu(){
- function tiles(a,c){return a.map(function(g){return '<button class="'+c+'" data-g="'+g+'"><span>'+N[g][0]+'</span>'+N[g][1]+'</button>'}).join("")}
- app.innerHTML='<h1>Play and Learn</h1><p class="sub">Pick a game</p><h2>Maths</h2><div class="tiles">'+tiles(M,"M")+tiles(["mixM"],"mix")+
+ function tiles(a,c){return a.map(function(g,i){return '<button class="'+c+'" style="--i:'+i+'" data-g="'+g+'"><span>'+N[g][0]+'</span>'+N[g][1]+'</button>'}).join("")}
+ app.innerHTML='<h1><span class="hero">🎈</span> Play and Learn <span class="hero" style="animation-delay:-1.2s">⭐</span></h1><p class="sub">Pick a game</p><h2>Maths</h2><div class="tiles">'+tiles(M,"M")+tiles(["mixM"],"mix")+
  '</div><h2>English</h2><div class="tiles">'+tiles(E,"E")+tiles(["mixE"],"mix")+'</div>'+
  '<div class="set"><label>Numbers up to <select id="mx"><option value="3">3</option><option value="5">5</option><option value="10">10</option></select></label>'+
  '<label>Rounds <select id="tt"><option value="3">3</option><option value="5">5</option><option value="8">8</option><option value="10">10</option></select></label>'+
@@ -161,7 +224,7 @@ function menu(){
  app.querySelectorAll(".tiles button").forEach(function(b){b.onclick=function(){S.game=b.dataset.g;S.round=0;S.done=0;S.used={};play()}});
 }
 function bar(){
- var d="";for(var i=0;i<S.total;i++)d+=i<S.done?"⭐":"▫️";
+ var d="";for(var i=0;i<S.total;i++)d+=i<S.done?(i==S.done-1?'<span class="newstar">⭐</span>':"<span>⭐</span>"):"<span>▫️</span>";
  return '<div class="bar"><button class="pill" id="home">🏠 Home</button><div class="dots">'+d+'</div><button class="pill" id="hear">🔊 Hear</button></div>';
 }
 function play(){
@@ -176,10 +239,15 @@ function play(){
   '</div><div class="msg" id="msg" aria-live="polite"></div><div id="nx"></div></div>';
  document.getElementById("home").onclick=function(){stopSpeech();menu()};
  document.getElementById("hear").onclick=function(){say(sy)};
+ var cnt=0;
+ app.querySelector(".pic").onclick=function(e){var t=e.target.closest?e.target.closest(".it"):null;if(!t||t.classList.contains("counted"))return;t.classList.add("counted");cnt+=+(t.dataset.val||1);t.dataset.n=cnt;say(String(cnt))};
  app.querySelectorAll(".opt").forEach(function(b){b.onclick=function(){
   if(S.locked)return;
   if(String(b.dataset.v)===String(g.ans)){
    S.locked=true;b.classList.add("yes");S.done++;S.round++;
+   app.querySelector(".pic").classList.add("party");
+   app.querySelectorAll(".blank").forEach(function(x){x.textContent=g.ans;x.classList.add("fill")});
+   document.getElementById("msg").classList.add("in");confetti(b);
    var ok=pick(["Great job!","Well done!","Yes! Super!","You got it!"]);
    document.getElementById("msg").textContent=ok;say(ok);
    document.getElementById("nx").innerHTML='<button class="next" id="go">Next</button>';
@@ -188,9 +256,10 @@ function play(){
  setTimeout(function(){say(sy)},250);
 }
 function end(){
- app.innerHTML='<div class="card"><h1>All done!</h1><div class="stars">'+rep("⭐",S.done)+'</div><p class="q">Amazing work today!</p>'+
+ app.innerHTML='<div class="card"><h1 class="tada">All done!</h1><div class="stars">'+(function(){var h="";for(var i=0;i<S.done;i++)h+='<span class="s" style="--i:'+i+'">⭐</span>';return h})()+'</div><p class="q">Amazing work today!</p>'+
  '<div class="row"><button class="next" id="again">Play again</button><button class="pill" id="home">🏠 Home</button></div></div>';
  say("All done. Amazing work today!");
+ setTimeout(function(){confetti(document.querySelector(".stars"),40)},400);
  document.getElementById("again").onclick=function(){S.round=0;S.done=0;S.used={};play()};
  document.getElementById("home").onclick=function(){stopSpeech();menu()};
 }
